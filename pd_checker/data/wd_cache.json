@@ -1008,6 +1008,41 @@
       "label_en": "Walls in Rieti",
       "result": "ok",
       "checked": "2026-11-30"
+    },
+    "Amatrice": {
+      "qid": "Q223427",
+      "label_it": "Amatrice",
+      "label_en": "Amatrice",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "chiesa di Sant'Agostino (Amatrice)": {
+      "qid": null,
+      "label_it": "chiesa di Sant'Agostino (Amatrice)",
+      "label_en": "chiesa di Sant'Agostino (Amatrice)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "chiesa di San Francesco (Amatrice)": {
+      "qid": null,
+      "label_it": "chiesa di San Francesco (Amatrice)",
+      "label_en": "chiesa di San Francesco (Amatrice)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Pizzo di Sevo": {
+      "qid": "Q3906036",
+      "label_it": "Pizzo di Sevo",
+      "label_en": "Pizzo di Sevo",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Chiesa di Sant'Agostino (Amatrice)": {
+      "qid": "Q3672267",
+      "label_it": "chiesa di Sant'Agostino",
+      "label_en": "Sant'Agostino Church",
+      "result": "ok",
+      "checked": "2026-11-30"
     }
   }
 }
