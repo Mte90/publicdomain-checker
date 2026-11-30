@@ -1,7 +1,7 @@
 {
   "note": "Wikidata property and item catalog for pd_checker validation. Fetched via wbgetentities API.",
   "source": "https://www.wikidata.org/w/api.php",
-  "fetched": "2026-11-27",
+  "fetched": "2026-11-30",
   "properties": {
     "P31": {
       "label_it": "istanza di",
@@ -312,6 +312,50 @@
     "Q652": {
       "label_it": "italiano",
       "label_en": "Italian"
+    },
+    "Q21194510": {
+      "label_it": "Palazzo Vecchiarelli",
+      "label_en": "Palazzo Vecchiarelli"
+    },
+    "Q953994": {
+      "label_it": "Monte Terminillo",
+      "label_en": "Monte Terminillo"
+    },
+    "Q3970667": {
+      "label_it": "stazione di Rieti",
+      "label_en": "Rieti railway station"
+    },
+    "Q1235462": {
+      "label_it": "Velino",
+      "label_en": "Velino"
+    },
+    "Q2942768": {
+      "label_it": "cattedrale di Santa Maria Assunta",
+      "label_en": "Cathedral"
+    },
+    "Q5674": {
+      "label_it": "Aceh Timur",
+      "label_en": "East Aceh"
+    },
+    "Q5547": {
+      "label_it": "Antonio Canova",
+      "label_en": "Antonio Canova"
+    },
+    "Q3717843": {
+      "label_it": "Ebe",
+      "label_en": "Hebe"
+    },
+    "Q3949877": {
+      "label_it": "santuario di Fonte Colombo",
+      "label_en": "Santuario di Fonte Colombo"
+    },
+    "Q21194512": {
+      "label_it": "Palazzo Vescovile",
+      "label_en": "Palazzo Vescovile"
+    },
+    "Q3867307": {
+      "label_it": "mura di Rieti",
+      "label_en": "Walls in Rieti"
     }
   }
 }

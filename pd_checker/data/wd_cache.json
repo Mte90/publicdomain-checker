@@ -1,6 +1,6 @@
 {
   "note": "Name → Wikidata QID lookups. This is the only source of QIDs; maintained via the update/resolve flow.",
-  "fetched": "2026-11-27",
+  "fetched": "2026-11-30",
   "names": {
     "Raffaele Merry del Val": {
       "qid": "Q507540",
@@ -854,6 +854,160 @@
       "label_en": "Military Academy of Modena",
       "result": "ok",
       "checked": "2026-11-27"
+    },
+    "Palazzo Vecchiarelli": {
+      "qid": "Q21194510",
+      "label_it": "Palazzo Vecchiarelli",
+      "label_en": "Palazzo Vecchiarelli",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Palazzo papale (Rieti)": {
+      "qid": null,
+      "label_it": "Palazzo papale (Rieti)",
+      "label_en": "Palazzo papale (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Monte Terminillo": {
+      "qid": "Q953994",
+      "label_it": "Monte Terminillo",
+      "label_en": "Monte Terminillo",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Santuario di Fontecolombo": {
+      "qid": null,
+      "label_it": "Santuario di Fontecolombo",
+      "label_en": "Santuario di Fontecolombo",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Duomo di Rieti": {
+      "qid": "Q2942768",
+      "label_it": "cattedrale di Santa Maria Assunta",
+      "label_en": "Cathedral",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "fiume Velino": {
+      "qid": "Q1235462",
+      "label_it": "Velino",
+      "label_en": "Velino",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Villa Potenziani": {
+      "qid": null,
+      "label_it": "Villa Potenziani",
+      "label_en": "Villa Potenziani",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Stazione di Rieti": {
+      "qid": null,
+      "label_it": "Stazione di Rieti",
+      "label_en": "Stazione di Rieti",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q3970667",
+          "label": "Rieti railway station",
+          "description": "Italian railway station"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "chiesa di San Pietro (Rieti)": {
+      "qid": null,
+      "label_it": "chiesa di San Pietro (Rieti)",
+      "label_en": "chiesa di San Pietro (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Palazzo del Governo (Rieti)": {
+      "qid": null,
+      "label_it": "Palazzo del Governo (Rieti)",
+      "label_en": "Palazzo del Governo (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Antonio Canova": {
+      "qid": "Q5547",
+      "label_it": "Antonio Canova",
+      "label_en": "Antonio Canova",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Ebe di Canova": {
+      "qid": "Q3717843",
+      "label_it": "Ebe",
+      "label_en": "Hebe",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Hebe (Canova)": {
+      "qid": null,
+      "label_it": "Hebe (Canova)",
+      "label_en": "Hebe (Canova)",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q3717843",
+          "label": "Hebe",
+          "description": "Marble statue by Antonio Canova"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "chiesa di San Rufo (Rieti)": {
+      "qid": null,
+      "label_it": "chiesa di San Rufo (Rieti)",
+      "label_en": "chiesa di San Rufo (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "chiesa di San Ruffo (Rieti)": {
+      "qid": null,
+      "label_it": "chiesa di San Ruffo (Rieti)",
+      "label_en": "chiesa di San Ruffo (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Fonte Cottorella": {
+      "qid": null,
+      "label_it": "Fonte Cottorella",
+      "label_en": "Fonte Cottorella",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Santuario di Fonte Colombo": {
+      "qid": "Q3949877",
+      "label_it": "santuario di Fonte Colombo",
+      "label_en": "Santuario di Fonte Colombo",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Cattedrale di Rieti": {
+      "qid": "Q2942768",
+      "label_it": "cattedrale di Santa Maria Assunta",
+      "label_en": "Cathedral",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Palazzo Vescovile (Rieti)": {
+      "qid": "Q21194512",
+      "label_it": "Palazzo Vescovile",
+      "label_en": "Palazzo Vescovile",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Mura di Rieti": {
+      "qid": "Q3867307",
+      "label_it": "mura di Rieti",
+      "label_en": "Walls in Rieti",
+      "result": "ok",
+      "checked": "2026-11-30"
     }
   }
 }

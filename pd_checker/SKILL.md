@@ -295,6 +295,12 @@ The tool appends the annata (the item's operative reference year) automatically 
   precedent; owner corrections 2026-11-27). An unattributable plate signature
   (a bare sigla like «Matteoda») routes as pseudonymous: anonymous, no author,
   70 years from publication.
+  Rights-holder verification (owner directive 2026-11-30: «verifica i proprietari
+  dei diritti in caso non li trovi metti PD»): for third-party publishers,
+  research
+  the firm's fate (registers, period directories as primary sources); when no
+  successor or claimant is traceable the owner declares PD and the research summary
+  goes in the description — noting that publication+70 terms expire regardless.
 - **Sanitization**: `derive_filename` rewrites the editorial colon style
   (`Titolo: dettaglio`) to the archive dash style (`Titolo - dettaglio`)
   and replaces every MediaWiki-forbidden character (: / \ ? * " < > [ ] { } | #)
@@ -384,6 +390,13 @@ Every "Cosa fare adesso" action maps to something the agent can execute — when
 
 - "Nuovo materiale o file rimpiazzati" — when a folder's disk content changes between rounds, facts.json is stale for every changed file: re-extract those scans with a fresh vision read and rebuild those items from scratch.
   Never reuse a facts entry because the filename matches: compare the on-disk file set (and sizes) against the claimed `images` — a same-name file of a different size is a DIFFERENT object, and old facts on it are mixed data, not history (owner correction 2026-11-27: old descriptions ended up on replacement scans).
+  A duplicate PUBLISHED FRONT is one item too many: when the same printed photograph
+  survives on several physical copies, keep ONE exemplar per view type (owner ruling
+  2026-11-30: «una per tipo»), decided by comparing the fronts visually, keeping
+  the sharpest/best-dated copy, and dropping the rest from facts before the run.
+  Every facts item carries a `visible_text` transcription (at minimum '[nessun testo]'):
+  the Commons description and the text-match P180 derive from it, and a package
+  built without transcriptions is a defect, not a shortcut.
 - "Conferma la data" — re-inspect the scan, correct `reference_year` / `year_source` in `pd_data/facts.json`, re-run.
   A year WRITTEN on the item is THE date — printed, postmarked, or handwritten on the document (`year_source`: `visible_text` / `postmark` / `manuscript`): it needs no confirmation and it decides boundaries.
   Only non-documentary sources (`visual_estimate`, `folder_context`, missing) require the owner's confirmation before the year counts.
@@ -400,10 +413,22 @@ Every "Cosa fare adesso" action maps to something the agent can execute — when
 - "resolve «nome» --live" — run `python3 -m pd_checker resolve "<name>" --live`.
   A found QID is cached and the next `run` turns the statement `ok`.
   Not found (exit 1) means the item does not exist on Wikidata: leave the statement QID-less (the name stays in the wikitext) or the human creates the item with a source and re-resolves.
+  Before declaring not-found, try the it.wikipedia sitelink: search the Italian
+  Wikipedia for the subject's title (list=search, then the page's pageprops
+  wikibase_item) — labels vary («Fonte Colombo» is spaced, «Palazzo Vescovile»
+  vs «palazzo papale») and wbsearch misses pages the article title reveals
+  (owner lesson 2026-11-30).
   Ambiguous (exit 2) means the top Wikidata hits do not coincide with the name: the candidates are printed for the human to confirm — never auto-cache a weak match; cache the human-confirmed QID with `resolve "<name>" --confirm <QID>` (the only sanctioned write after review, fetches labels live).
 - "Copertura entità" — after every extraction or dashboard review, diff the transcription's named entities (places, churches, institutions, military units, subjects of the depicted work) against the emitted statements: EVERY named subject must be either depicted (a P180 with a verified QID) or explicitly escalated (resolved `not_found` / `ambiguous`).
   An entity mentioned in `visible_text` that silently produces no statement is a review defect.
   Mentions on the address or message side are NOT subjects: the recipient's city, street or province on a mailed back must never become an SDC `depicts` claim — declare those strings in facts `depicts_exclude` and the text-match will skip them for that item.
+  The text-match is SUBSTRING-based: a street name made of a city name
+  («Via Roma»
+  carries «Roma») fires the city unless excluded — add every such embedded city
+  to `depicts_exclude` (owner correction 2026-11-30).
+  A creator's NAME printed in the caption (the credit line) is the P170 author, never
+  a P180 subject: exclude the cached creator label from depicting on those items
+  (Canova lesson, owner correction 2026-11-30: «non raffigura Canova»).
   Labels on Wikidata rarely match prints letter-by-letter (`S. Domenico`, `94° FANTERIA`, abbreviations): resolve the real item, then add the exact printed form as a cache alias pruned to context (verify the label live before caching; wrong-entity false matches are real — e.g. a church in another city mistaken for the intended subject).
   The author credited on the item is P170 (creator), never `depicts`: write the full authoritative author name in facts and never alias a printed author form in the cache — it would fire the text-match and depict the author instead of the work (owner correction 2026-11-27, Despujols card).
   Subjects identified IN THE IMAGE but not printed in the text (a photographed building with no caption) are declared per item in facts `depicts` as {label, qid} pairs — the label must be cache-verified; in regeneration it comes before the folder-level context.depicts and dedupes with it by QID.
@@ -451,6 +476,9 @@ python3 -m pd_checker push <folder> --live [--filename-prefix PREFIX]
 
 After every ready item's upload (and for our files already on Commons), push attaches the package's structured data (SDC) to the corresponding file: missing claims only, never duplicated, never touching existing claims.
 Only (cache-verified QIDs and complete dates qualify; a “circa” qualifier follows the date when the statement carries one.) In dry-run it prints the per-item claim count.
+  P407 (lingua del testo) is emitted from `visible_text_lang` and P170 (creator)
+  from the facts author with its death year; P31 follows the document type
+  (Q192425 postcard, Q125191 photo).
 Items whose local file is absent are skipped entirely — no upload, no SDC.
 
 **Dry-run is the default** — without `--live` it prints the plan per item:
