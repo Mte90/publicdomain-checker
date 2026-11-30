@@ -292,10 +292,10 @@ The tool appends the annata (the item's operative reference year) automatically 
   `photo_classification: artistic` with that author and his death in facts,
   and NEVER carries an `owner_verdict` — the archive owner declares his own
   material, not someone else's artwork (Matania/Piacentini/Despujols
-  precedent; owner corrections 2026-11-27). An unattributable plate signature
+  precedent; owner corrections). An unattributable plate signature
   (a bare sigla like «Matteoda») routes as pseudonymous: anonymous, no author,
   70 years from publication.
-  Rights-holder verification (owner directive 2026-11-30: «verifica i proprietari
+  Rights-holder verification (owner directive: «verifica i proprietari
   dei diritti in caso non li trovi metti PD»): for third-party publishers,
   research
   the firm's fate (registers, period directories as primary sources); when no
@@ -389,10 +389,9 @@ The dashboard is the human's review surface.
 Every "Cosa fare adesso" action maps to something the agent can execute — when the human raises it, answer with the matching action, never by hand-editing verdicts:
 
 - "Nuovo materiale o file rimpiazzati" — when a folder's disk content changes between rounds, facts.json is stale for every changed file: re-extract those scans with a fresh vision read and rebuild those items from scratch.
-  Never reuse a facts entry because the filename matches: compare the on-disk file set (and sizes) against the claimed `images` — a same-name file of a different size is a DIFFERENT object, and old facts on it are mixed data, not history (owner correction 2026-11-27: old descriptions ended up on replacement scans).
+  Never reuse a facts entry because the filename matches: compare the on-disk file set (and sizes) against the claimed `images` — a same-name file of a different size is a DIFFERENT object, and old facts on it are mixed data, not history (owner correction: old descriptions ended up on replacement scans).
   A duplicate PUBLISHED FRONT is one item too many: when the same printed photograph
-  survives on several physical copies, keep ONE exemplar per view type (owner ruling
-  2026-11-30: «una per tipo»), decided by comparing the fronts visually, keeping
+  survives on several physical copies, keep ONE exemplar per view type (owner ruling: «una per tipo»), decided by comparing the fronts visually, keeping
   the sharpest/best-dated copy, and dropping the rest from facts before the run.
   Every facts item carries a `visible_text` transcription (at minimum '[nessun testo]'):
   the Commons description and the text-match P180 derive from it, and a package
@@ -417,7 +416,7 @@ Every "Cosa fare adesso" action maps to something the agent can execute — when
   Wikipedia for the subject's title (list=search, then the page's pageprops
   wikibase_item) — labels vary («Fonte Colombo» is spaced, «Palazzo Vescovile»
   vs «palazzo papale») and wbsearch misses pages the article title reveals
-  (owner lesson 2026-11-30).
+  (owner lesson).
   Ambiguous (exit 2) means the top Wikidata hits do not coincide with the name: the candidates are printed for the human to confirm — never auto-cache a weak match; cache the human-confirmed QID with `resolve "<name>" --confirm <QID>` (the only sanctioned write after review, fetches labels live).
 - "Copertura entità" — after every extraction or dashboard review, diff the transcription's named entities (places, churches, institutions, military units, subjects of the depicted work) against the emitted statements: EVERY named subject must be either depicted (a P180 with a verified QID) or explicitly escalated (resolved `not_found` / `ambiguous`).
   An entity mentioned in `visible_text` that silently produces no statement is a review defect.
@@ -425,12 +424,18 @@ Every "Cosa fare adesso" action maps to something the agent can execute — when
   The text-match is SUBSTRING-based: a street name made of a city name
   («Via Roma»
   carries «Roma») fires the city unless excluded — add every such embedded city
-  to `depicts_exclude` (owner correction 2026-11-30).
+  to `depicts_exclude` (owner correction).
   A creator's NAME printed in the caption (the credit line) is the P170 author, never
   a P180 subject: exclude the cached creator label from depicting on those items
-  (Canova lesson, owner correction 2026-11-30: «non raffigura Canova»).
+  (Canova lesson, owner correction: «non raffigura Canova").
+  `depicts` carries CONFIRMED subjects only (owner- or source-identified), never
+  settings inferred from the scenery: an unconfirmed place stays prose in the
+  description («in esterni tra fogliame»), out of the statements
+  (owner correction: «dici giardini vaticani ma non posso confermarlo
+  quindi togli» — the visual guess of Vatican Gardens was removed and the photos
+  re-titled without the location).
   Labels on Wikidata rarely match prints letter-by-letter (`S. Domenico`, `94° FANTERIA`, abbreviations): resolve the real item, then add the exact printed form as a cache alias pruned to context (verify the label live before caching; wrong-entity false matches are real — e.g. a church in another city mistaken for the intended subject).
-  The author credited on the item is P170 (creator), never `depicts`: write the full authoritative author name in facts and never alias a printed author form in the cache — it would fire the text-match and depict the author instead of the work (owner correction 2026-11-27, Despujols card).
+  The author credited on the item is P170 (creator), never `depicts`: write the full authoritative author name in facts and never alias a printed author form in the cache — it would fire the text-match and depict the author instead of the work (owner correction, Despujols card).
   Subjects identified IN THE IMAGE but not printed in the text (a photographed building with no caption) are declared per item in facts `depicts` as {label, qid} pairs — the label must be cache-verified; in regeneration it comes before the folder-level context.depicts and dedupes with it by QID.
 - "Categorie per contenuto" — after the entity pass, propose Commons categories from the DEPICTED SUBJECT of each item, never from the archive's location: the dedicated regiment category for a military group photo («Category:94º Reggimento fanteria "Messina"»), the city of depicted subject and its painter/church/saint categories for a postcard reproduction, the issuing institution's categories for documents.
   Method: Commons search in namespace 14 using the subjects' names from the transcription and the resolved entities; prefer DEDICATED subject categories over generic ones («Category:Siena» is fine as support, but a dedicated subject category must lead when it exists).
@@ -607,7 +612,13 @@ The Commons description prefers the front side's OCR transcription (full text); 
 
 ## Facts schema (input)
 
-- `file` (str), `document_type` (`photo|postcard|letter|newspaper|magazine|manuscript|unknown`)
+- `file` (str), `document_type` — the IT dispatcher accepts ONLY:
+  photo, postcard,
+  letter, newspaper, magazine, manuscript;
+  any other value (print, holy_card, unknown…) falls into «Tipo di documento
+  non riconosciuto» → missing-data request + low confidence + BLOCKED
+  (Leo XIII lesson: a commemorative print must be typed photo
+  with the technique stated in the description).
 - `content_title` (str|null): content-themed Commons filename stem authored by the extraction step — answers “what IS this file” (see “Naming Commons files”); unique within the package; edited in review like `reference_year`
 - `ocr_texts` (object|null): per-side OCR transcriptions written by `ocr --apply`, keyed by image basename; review evidence, never a source of legal facts
 - `owner_verdict` (object|null): the archive owner's explicit public-domain declaration — `{"template": "{{PD-Italy}}", "basis": "dichiarazione del proprietario (YYYY-MM-DD): …"}`.

@@ -368,6 +368,38 @@
     "Q3906036": {
       "label_it": "Pizzo di Sevo",
       "label_en": "Pizzo di Sevo"
+    },
+    "Q542500": {
+      "label_it": "coniglio d'Angora",
+      "label_en": "Angora rabbit"
+    },
+    "Q25409729": {
+      "label_it": "Luisa Spagnoli",
+      "label_en": "Luisa Spagnoli"
+    },
+    "Q542460": {
+      "label_it": "angora",
+      "label_en": "angora wool"
+    },
+    "Q106358656": {
+      "label_it": "Decauville",
+      "label_en": "Decauville"
+    },
+    "Q52843211": {
+      "label_it": "Leone Xiii",
+      "label_en": "Leone XIII"
+    },
+    "Q84090": {
+      "label_it": "basilica di San Giovanni in Laterano",
+      "label_en": "Archbasilica of St. John Lateran"
+    },
+    "Q2943": {
+      "label_it": "cappella Sistina",
+      "label_en": "Sistine Chapel"
+    },
+    "Q42003": {
+      "label_it": "Giardini Vaticani",
+      "label_en": "Gardens of Vatican City"
     }
   }
 }

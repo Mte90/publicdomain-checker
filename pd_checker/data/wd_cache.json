@@ -1043,6 +1043,76 @@
       "label_en": "Sant'Agostino Church",
       "result": "ok",
       "checked": "2026-11-30"
+    },
+    "Luisa Spagnoli": {
+      "qid": "Q25409729",
+      "label_it": "Luisa Spagnoli",
+      "label_en": "Luisa Spagnoli",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "coniglio d'angora": {
+      "qid": "Q542500",
+      "label_it": "coniglio d'Angora",
+      "label_en": "Angora rabbit",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Angora rabbit": {
+      "qid": "Q542500",
+      "label_it": "Angora rabbit",
+      "label_en": "Angora rabbit",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "lana d'angora": {
+      "qid": "Q542460",
+      "label_it": "angora",
+      "label_en": "angora wool",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Angora wool": {
+      "qid": "Q542460",
+      "label_it": "Angora wool",
+      "label_en": "Angora wool",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Decauville": {
+      "qid": "Q106358656",
+      "label_it": "Decauville",
+      "label_en": "Decauville",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Leone XIII": {
+      "qid": "Q52843211",
+      "label_it": "Leone XIII",
+      "label_en": "Leone XIII",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Basilica di San Giovanni in Laterano": {
+      "qid": "Q84090",
+      "label_it": "basilica di San Giovanni in Laterano",
+      "label_en": "Archbasilica of St. John Lateran",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Cappella Sistina": {
+      "qid": "Q2943",
+      "label_it": "cappella Sistina",
+      "label_en": "Sistine Chapel",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Giardini Vaticani": {
+      "qid": "Q42003",
+      "label_it": "Giardini Vaticani",
+      "label_en": "Gardens of Vatican City",
+      "result": "ok",
+      "checked": "2026-11-30"
     }
   }
 }
