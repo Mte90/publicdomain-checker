@@ -1385,6 +1385,94 @@ def test_owner_verdict_keeps_non_copyright_blockers():
     assert verdict["upload"]["flag"] == engine.UPLOAD_REVIEW
 
 
+def test_owner_verdict_heir_clears_family_correspondence_blockers():
+    """The declaring owner is the archive heir: Art. 93 family-correspondence
+    consent and heirs-privacy are his to waive; the letter becomes ready
+    while third-party portrait blockers would stay (previous test)."""
+    verdict = engine.evaluate(
+        _item(
+            document_type="letter",
+            photo_classification=None,
+            has_handwriting=True,
+            country_of_origin="IT",
+            reference_year=1922,
+            year_source="visible_text",
+            is_anonymous=False,
+            author="Nicola Canali",
+            author_death_year=1961,
+            visible_text="Roma, 25 Gen. 1922 - Cara Paolina",
+            owner_verdict={
+                "template": "{{CC BY-SA 4.0}}",
+                "basis": "licenza dell'erede-proprietario dell'archivio",
+            },
+        ),
+        current_year=2026,
+    )
+    assert verdict["status"] == engine.PUBLIC_DOMAIN
+    assert not any("Art. 93" in b for b in verdict["blockers_non_copyright"])
+    assert not any("mittente" in m for m in verdict["missing_data"])
+    assert not any("privacy" in m for m in verdict["missing_data"])
+    assert verdict["upload"]["flag"] == engine.UPLOAD_READY
+
+
+def test_p180_honors_qid_declared_in_depicts_fact():
+    """A depicts fact may pin the QID ("Benedetto XV" -> Q4448) while the
+    cache key differs ("Papa Benedetto XV") or the bare label is ambiguous:
+    the declared QID must win when the cache confirms the entity."""
+    from pd_checker.core import wikidata
+
+    verdict = {
+        "extracted_facts": {
+            "document_type": "letter",
+            "visible_text": "",
+            "deps_placeholder": None,
+            "depicts": [{"label": "Benedetto XV", "qid": "Q4448"}],
+        },
+        "status": "public_domain",
+        "commons_templates": [],
+    }
+    ctx = {"depicts": [], "provenance": "", "categories": []}
+
+    result = wikidata.build(verdict, ctx)
+    p180 = [s for s in result["statements"] if s["property"] == "P180"]
+
+    assert any(
+        s["qid"] == "Q4448" for s in p180
+    ), f"declared QID Q4448 missing from P180, got {p180}"
+
+
+def test_p180_word_boundary_does_not_match_longer_pontiff():
+    """"Pio X" must not fire inside "Pio XI°": word-boundary text match.
+    Regression for the substring trap seen on Varie/21 (caption
+    'S.S. Pio XI°' produced a bogus P180 'Pio X')."""
+    from pd_checker.core import wikidata
+
+    verdict = {
+        "extracted_facts": {
+            "document_type": "photo",
+            "visible_text": "Il Principe Umberto e le Principesse Giovanna e Maria"
+                           " di Casa Savoia visitano S.S. Pio XI°. (Fot. G. Felici - Roma)",
+            "visible_text_translation": "",
+        },
+        "status": "public_domain",
+        "commons_templates": [],
+    }
+    ctx = {"depicts": [], "provenance": "", "categories": []}
+
+    result = wikidata.build(verdict, ctx)
+    p180 = [s for s in result["statements"] if s["property"] == "P180"]
+    values = [s["value"] for s in p180]
+
+    assert "Pio X" not in values, (
+        f"'Pio X' must not match inside 'Pio XI°', got {values}"
+    )
+    # Positive control: a genuine full-word 'Pio X' mention still matches.
+    verdict["extracted_facts"]["visible_text"] = "La tomba di Pio X nelle Grotte Vaticane"
+    result2 = wikidata.build(verdict, ctx)
+    values2 = [s["value"] for s in result2["statements"] if s["property"] == "P180"]
+    assert "Pio X" in values2, f"genuine 'Pio X' mention must still match, got {values2}"
+
+
 # =============================================================================
 # Context load: file context wins per key over the pubdom context section
 # =============================================================================

@@ -1,11 +1,11 @@
 {
   "note": "Commons category existence cache. Offline lookup only; use --live preflight for live verification.",
   "source": "https://commons.wikimedia.org/w/api.php",
-  "fetched": "2026-11-23",
+  "fetched": "2026-12-01",
   "categories": {
     "Category:Rafael Merry del Val": {
       "status": "exists",
-      "checked": "2026-11-23"
+      "checked": "2026-11-30"
     },
     "Category:Postcards of Italy": {
       "status": "exists",
@@ -97,7 +97,7 @@
     },
     "Category:Agriculture in Italy": {
       "status": "exists",
-      "checked": "2026-11-27"
+      "checked": "2026-11-30"
     },
     "Category:University of Perugia": {
       "status": "exists",
@@ -310,6 +310,78 @@
     "Category:1910s postcards of Italy": {
       "status": "exists",
       "checked": "2026-11-30"
+    },
+    "Category:Hills of Lazio": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:1940s photographs of Italy": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:1950s photographs of Italy": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Fountains in Rieti": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:1900s photographs of Italy": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Palazzo Comunale (Rieti)": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Piazza Vittorio Emanuele II (Rieti)": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Grain fields": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Perugia": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Seed production": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Nicola Canali": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Pius XII": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Umberto II of Italy": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:House of Savoy": {
+      "status": "exists",
+      "checked": "2026-11-30"
+    },
+    "Category:Holy See": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:Kingdom of Serbia": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:Pope Benedict XV": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:St. Peter's Basilica": {
+      "status": "exists",
+      "checked": "2026-12-01"
     }
   }
 }

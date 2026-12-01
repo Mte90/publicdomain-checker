@@ -417,6 +417,12 @@ Every "Cosa fare adesso" action maps to something the agent can execute — when
   wikibase_item) — labels vary («Fonte Colombo» is spaced, «Palazzo Vescovile»
   vs «palazzo papale») and wbsearch misses pages the article title reveals
   (owner lesson).
+  A found entry is NOT yet the right entity: the exact-match guard accepts any
+  homonym whose label coincides — surnames («Frumento» → a cognome page),
+  same-named towns («Montecchio» → the Veneto comune), wrong institutional
+  forms («cattedre ambulanti» vs «cattedra provinciale»). VERIFY the identity
+  (labels AND description) before use; a wrong entry must be REMOVED from
+  the cache (never left to fire the text-match).
   Ambiguous (exit 2) means the top Wikidata hits do not coincide with the name: the candidates are printed for the human to confirm — never auto-cache a weak match; cache the human-confirmed QID with `resolve "<name>" --confirm <QID>` (the only sanctioned write after review, fetches labels live).
 - "Copertura entità" — after every extraction or dashboard review, diff the transcription's named entities (places, churches, institutions, military units, subjects of the depicted work) against the emitted statements: EVERY named subject must be either depicted (a P180 with a verified QID) or explicitly escalated (resolved `not_found` / `ambiguous`).
   An entity mentioned in `visible_text` that silently produces no statement is a review defect.

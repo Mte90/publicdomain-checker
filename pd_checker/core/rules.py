@@ -1280,6 +1280,18 @@ def evaluate(item: dict, current_year: int, upload_policy: str = UPLOAD_POLICY_S
             and "data di produzione" not in m.lower()
             and "data di prima pubblicazione" not in m.lower()
             and "data di morte" not in m.lower()
+            and "mittente e destinatario" not in m.lower()
+            and "privacy e consenso" not in m.lower()
+        ]
+        # The declaring owner is the archive's heir: the Art. 93
+        # correspondence-consent over family letters and the heirs-privacy
+        # of the family members are his own rights to waive (owner consent
+        # ruling, 2026-11-27/30). Third-party blockers (e.g. portraits of
+        # strangers, Art. 96-97) stay in place.
+        verdict["blockers_non_copyright"] = [
+            b for b in verdict.get("blockers_non_copyright", [])
+            if "art. 93" not in b.lower()
+            and "privacy degli eredi" not in b.lower()
         ]
         # The confirmation-request note only applies when the date is NOT readable
         # from the item itself: a date written on the document (visible text,

@@ -1,7 +1,7 @@
 {
   "note": "Wikidata property and item catalog for pd_checker validation. Fetched via wbgetentities API.",
   "source": "https://www.wikidata.org/w/api.php",
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-01",
   "properties": {
     "P31": {
       "label_it": "istanza di",
@@ -400,6 +400,62 @@
     "Q42003": {
       "label_it": "Giardini Vaticani",
       "label_en": "Gardens of Vatican City"
+    },
+    "Q3685956": {
+      "label_it": "Piana Reatina",
+      "label_en": "Rieti Valley"
+    },
+    "Q21194393": {
+      "label_it": "Palazzo Comunale",
+      "label_en": "Palazzo Comunale"
+    },
+    "Q3804894": {
+      "label_it": "Ivo Coccia",
+      "label_en": "Ivo Coccia"
+    },
+    "Q664674": {
+      "label_it": "Tarara",
+      "label_en": "winnowing machine"
+    },
+    "Q328712": {
+      "label_it": "fascio littorio",
+      "label_en": "fasces"
+    },
+    "Q641939": {
+      "label_it": "Nicola Canali",
+      "label_en": "Nicola Canali"
+    },
+    "Q2604": {
+      "label_it": "papa Pio XII",
+      "label_en": "Pius XII"
+    },
+    "Q187149": {
+      "label_it": "Umberto II di Savoia",
+      "label_en": "Umberto II of Italy"
+    },
+    "Q72919": {
+      "label_it": "Maria José del Belgio",
+      "label_en": "Marie José of Belgium"
+    },
+    "Q4448": {
+      "label_it": "Papa Benedetto XV",
+      "label_en": "Benedict XV"
+    },
+    "Q200229": {
+      "label_it": "casa Savoia",
+      "label_en": "House of Savoy"
+    },
+    "Q159583": {
+      "label_it": "Santa Sede",
+      "label_en": "Holy See"
+    },
+    "Q241748": {
+      "label_it": "Regno di Serbia",
+      "label_en": "Kingdom of Serbia"
+    },
+    "Q42323": {
+      "label_it": "Papa Pio XI",
+      "label_en": "Pius XI"
     }
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -320,14 +321,29 @@ def _build_statements(verdict: dict, ctx: dict) -> list[dict]:
     ctx_depicts = ctx.get("depicts", []) or []
     for dep in [*(item_depicts), *ctx_depicts]:
         label = dep.get("label", "")
-        # Resolve through cache — never use a qid from context that isn't in cache
-        qid, _, _ = _lookup_qid(label)
+        # Resolve through cache — never use a qid from facts/context that
+        # isn't a known cache entity. A fact may pin the QID directly
+        # ("Benedetto XV" -> Q4448) while the cache key differs ("Papa
+        # Benedetto XV") or the bare label is ambiguous: honor the declared
+        # QID when some cache entry confirms it, else fall back to the
+        # label lookup.
+        qid, value = None, label
+        from .catalogs import _load_wd_cache
+        declared_qid = dep.get("qid")
+        if declared_qid:
+            for cached in _load_wd_cache().get("names", {}).values():
+                if cached.get("qid") == declared_qid:
+                    qid, value = declared_qid, label
+                    break
+        if not qid:
+            qid, _, _ = _lookup_qid(label)
+            value = label
         if qid and qid not in emitted_p180_qids:
-            emitted_p180_qids[qid] = label
+            emitted_p180_qids[qid] = value
             statements.append({
                 "property": P180,
                 "label": "raffigura",
-                "value": label,
+                "value": value,
                 "qid": qid,
                 "source": "extracted_facts.depicts" if dep in item_depicts else "context.depicts",
                 "status": "ok",
@@ -355,8 +371,10 @@ def _build_statements(verdict: dict, ctx: dict) -> list[dict]:
             # First pass: build QID → canonical name mapping from visible_text matches
             qid_to_canonical = {}
             for name in cache_names:
-                # Case-insensitive search for the name in visible text
-                if name.lower() in text_to_search:
+                # Word-boundary match: "Pio X" must not fire inside "Pio XI°"
+                # — a substring hit on a longer pontifical name is the
+                # same false-positive class as the "circa" stopword.
+                if re.search(rf"\b{re.escape(name.lower())}\b", text_to_search):
                     qid, _, _ = _lookup_qid(name)
                     if qid:
                         # Keep the first name we find for each QID as canonical

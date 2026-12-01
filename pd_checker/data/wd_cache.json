@@ -1,6 +1,6 @@
 {
   "note": "Name → Wikidata QID lookups. This is the only source of QIDs; maintained via the update/resolve flow.",
-  "fetched": "2026-11-30",
+  "fetched": "2026-12-01",
   "names": {
     "Raffaele Merry del Val": {
       "qid": "Q507540",
@@ -1113,6 +1113,263 @@
       "label_en": "Gardens of Vatican City",
       "result": "ok",
       "checked": "2026-11-30"
+    },
+    "Piana Reatina": {
+      "qid": "Q3685956",
+      "label_it": "Piana Reatina",
+      "label_en": "Rieti Valley",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Conca reatina": {
+      "qid": null,
+      "label_it": "Conca reatina",
+      "label_en": "Conca reatina",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q3685956",
+          "label": "Rieti Valley",
+          "description": "Landform in central Italy"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "Montecchio (Rieti)": {
+      "qid": null,
+      "label_it": "Montecchio (Rieti)",
+      "label_en": "Montecchio (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Ivo Coccia": {
+      "qid": "Q3804894",
+      "label_it": "Ivo Coccia",
+      "label_en": "Ivo Coccia",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Palazzo Comunale (Rieti)": {
+      "qid": "Q21194393",
+      "label_it": "Palazzo Comunale",
+      "label_en": "Palazzo Comunale",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "piazza Vittorio Emanuele II (Rieti)": {
+      "qid": null,
+      "label_it": "piazza Vittorio Emanuele II (Rieti)",
+      "label_en": "piazza Vittorio Emanuele II (Rieti)",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "fascio littorio": {
+      "qid": "Q328712",
+      "label_it": "fascio littorio",
+      "label_en": "fasces",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "svagliatrice": {
+      "qid": null,
+      "label_it": "svagliatrice",
+      "label_en": "svagliatrice",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "winnowing machine": {
+      "qid": "Q664674",
+      "label_it": "winnowing machine",
+      "label_en": "winnowing machine",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Cattedra ambulante di agricoltura": {
+      "qid": "Q2947665",
+      "label_it": "Cattedra ambulante di agricoltura",
+      "label_en": "Cattedra ambulante di agricoltura",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Nicola Canali": {
+      "qid": "Q641939",
+      "label_it": "Nicola Canali",
+      "label_en": "Nicola Canali",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Papa Pio XII": {
+      "qid": null,
+      "label_it": "Papa Pio XII",
+      "label_en": "Papa Pio XII",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q2604",
+          "label": "Pius XII",
+          "description": "pope of the Catholic Church from 1939 to 1958"
+        },
+        {
+          "qid": "Q16191029",
+          "label": "Pius XII and the German Resistance",
+          "description": ""
+        },
+        {
+          "qid": "Q7229232",
+          "label": "Pope Pius XIII",
+          "description": "Wikimedia disambiguation page"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "Umberto II": {
+      "qid": null,
+      "label_it": "Umberto II",
+      "label_en": "Umberto II",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q187149",
+          "label": "Umberto II of Italy",
+          "description": "lieutenant of the Kingdom of Italy and last king of Italy"
+        },
+        {
+          "qid": "Q553289",
+          "label": "Umberto II, Count of Savoy",
+          "description": "Count of Savoy from 1080 to 1103"
+        },
+        {
+          "qid": "Q664561",
+          "label": "Umberto III, Count of Savoy",
+          "description": "Count of Maurienne, Count of Savoy, Marquess in Italia and Blessed"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "Maria José": {
+      "qid": null,
+      "label_it": "Maria José",
+      "label_en": "Maria José",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q43315443",
+          "label": "María José",
+          "description": "female given name"
+        },
+        {
+          "qid": "Q112777630",
+          "label": "María José Costa",
+          "description": "Spanish particle physicist"
+        },
+        {
+          "qid": "Q109982900",
+          "label": "Maria José",
+          "description": "person identified in the Museu da Pessoa collection"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "Pio XII": {
+      "qid": "Q2604",
+      "label_it": "papa Pio XII",
+      "label_en": "Pius XII",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Umberto II di Savoia": {
+      "qid": "Q187149",
+      "label_it": "Umberto II di Savoia",
+      "label_en": "Umberto II of Italy",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Maria José di Savoia": {
+      "qid": "Q72919",
+      "label_it": "Maria José del Belgio",
+      "label_en": "Marie José of Belgium",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Maria José of Italy": {
+      "qid": null,
+      "label_it": "Maria José of Italy",
+      "label_en": "Maria José of Italy",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "Papa Benedetto XV": {
+      "qid": "Q4448",
+      "label_it": "Papa Benedetto XV",
+      "label_en": "Benedict XV",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Benedetto XV": {
+      "qid": null,
+      "label_it": "Benedetto XV",
+      "label_en": "Benedetto XV",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q2494",
+          "label": "Benedict XVI",
+          "description": "265 th pope of the Catholic Church (2005–2013)"
+        },
+        {
+          "qid": "Q52963289",
+          "label": "Benedetto XV",
+          "description": "kindergarten in Bologna, Bologna, Emilia-Romagna, Italy"
+        },
+        {
+          "qid": "Q17881577",
+          "label": "Benedetto XVI interviene sull'emergenza immigraz",
+          "description": "Wikinews article"
+        }
+      ],
+      "checked": "2026-11-30"
+    },
+    "Casa di Savoia": {
+      "qid": null,
+      "label_it": "Casa di Savoia",
+      "label_en": "Casa di Savoia",
+      "result": "not_found",
+      "checked": "2026-11-30"
+    },
+    "House of Savoy": {
+      "qid": "Q200229",
+      "label_it": "casa Savoia",
+      "label_en": "House of Savoy",
+      "result": "ok",
+      "checked": "2026-11-30"
+    },
+    "Santa Sede": {
+      "qid": "Q159583",
+      "label_it": "Santa Sede",
+      "label_en": "Holy See",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "basilica di San Pietro": {
+      "qid": "Q12512",
+      "label_it": "Basilica di San Pietro",
+      "label_en": "St. Peter's Basilica",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "Regno di Serbia": {
+      "qid": "Q241748",
+      "label_it": "Regno di Serbia",
+      "label_en": "Kingdom of Serbia",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "Papa Pio XI": {
+      "qid": "Q42323",
+      "label_it": "Papa Pio XI",
+      "label_en": "Pius XI",
+      "result": "ok",
+      "checked": "2026-12-01"
     }
   }
 }
