@@ -1370,6 +1370,48 @@
       "label_en": "Pius XI",
       "result": "ok",
       "checked": "2026-12-01"
+    },
+    "Odoardo Vecchiarelli": {
+      "qid": "Q3349301",
+      "label_it": "Odoardo Vecchiarelli",
+      "label_en": "Odoardo Vecchiarelli",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "Ippolito Vincentini": {
+      "qid": null,
+      "label_it": "Ippolito Vincentini",
+      "label_en": "Ippolito Vincentini",
+      "result": "not_found",
+      "checked": "2026-12-01"
+    },
+    "Valerio Vecchiarelli": {
+      "qid": null,
+      "label_it": "Valerio Vecchiarelli",
+      "label_en": "Valerio Vecchiarelli",
+      "result": "not_found",
+      "checked": "2026-12-01"
+    },
+    "Romualdo Perotti de Cavalli": {
+      "qid": null,
+      "label_it": "Romualdo Perotti de Cavalli",
+      "label_en": "Romualdo Perotti de Cavalli",
+      "result": "not_found",
+      "checked": "2026-12-01"
+    },
+    "Palazzo Vincentini": {
+      "qid": "Q21194517",
+      "label_it": "Palazzo Vincentini",
+      "label_en": "Palazzo Vincentini",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "Palazzo Dosi Delfini": {
+      "qid": "Q21194408",
+      "label_it": "Palazzo Dosi Delfini",
+      "label_en": "Palazzo Dosi Delfini",
+      "result": "ok",
+      "checked": "2026-12-01"
     }
   }
 }

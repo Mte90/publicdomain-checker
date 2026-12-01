@@ -437,7 +437,8 @@ def _build_information(verdict: dict, ctx: dict) -> dict:
     images = extracted.get("images") or []
     front_ocr = None
     if images and ocr_texts:
-        front_ocr = ocr_texts.get(images[0].split("/")[-1])
+        front = images[0]
+        front_ocr = ocr_texts.get(front) or ocr_texts.get(front.split("/")[-1])
     transcription = front_ocr or visible_text
     
     # Build Italian description
