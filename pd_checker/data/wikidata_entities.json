@@ -468,6 +468,22 @@
     "Q21194408": {
       "label_it": "Palazzo Dosi Delfini",
       "label_en": "Palazzo Dosi Delfini"
+    },
+    "Q3821253": {
+      "label_it": "La Tribuna",
+      "label_en": ""
+    },
+    "Q1658225": {
+      "label_it": "Il Messaggero",
+      "label_en": "Il Messaggero"
+    },
+    "Q3792749": {
+      "label_it": "Il Giornale d'Italia",
+      "label_en": "Il Giornale d'Italia"
+    },
+    "Q2947665": {
+      "label_it": "cattedre ambulanti di agricoltura",
+      "label_en": ""
     }
   }
 }

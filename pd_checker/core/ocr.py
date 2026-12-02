@@ -19,8 +19,11 @@ reference_year / date_evidence (see SKILL.md).
 
 import argparse
 import base64
+import io
 import json
+import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -28,15 +31,23 @@ import urllib.request
 from pathlib import Path
 
 DEFAULT_BASE_URL = "https://api.regolo.ai/v1"
-DEFAULT_MODEL = "deepseek-ocr-2"
+DEFAULT_MODEL = "mistral-small-4-119b"
 _MAX_ATTEMPTS = 3
+_TILE_MAX_PIXELS = 2_200_000  # per-band budget the vision model reads reliably
+_TILE_OVERLAP = 48  # px; a line cut at a boundary is complete in the next band
 
 _PROMPT = (
-    "Trascrivi integralmente tutto il testo visibile in questo documento, "
-    "nell'ordine di lettura dall'alto al basso e da sinistra a destra, "
-    "nella lingua originale. Separa le righe con il carattere '|'. "
-    "Segna i passaggi illeggibili come [illegibile]. "
-    "Non tradurre e non commentare: restituisci solo la trascrizione."
+    "Trascrivi INTEGRALMENTE tutto il testo visibile in questo documento. "
+    "NON riassumere, NON selezionare, NON parafrasare: ogni riga di testo leggibile "
+    "deve apparire nell'output, nell'ordine di lettura dall'alto al basso e da sinistra a destra, "
+    "colonna per colonna, nella lingua originale. "
+    "NON INVENTARE MAI: se una zona e' illeggibile o poco leggibile scrivi [illegibile] — "
+    "mai testo che non è stampato sul documento. "
+    "Il documento e' un giornale d'epoca (primi decenni del Novecento): non introdurre "
+    "nomi di aziende, tecnologie o concetti moderni. "
+    "L'output DEVE essere completo: una pagina di giornale piena richiede migliaia di parole — "
+    "non abbreviare mai. "
+    "Non usare markdown, non tradurre, non commentare: restituisci solo la trascrizione piatta."
 )
 
 
@@ -75,22 +86,96 @@ def _post(payload: dict, api_key: str, base_url: str, timeout: int) -> dict:
     raise RuntimeError(f"richiesta OCR fallita dopo {_MAX_ATTEMPTS} tentativi")
 
 
-def _payload(image_path: Path, model: str) -> dict:
-    ext = image_path.suffix.lower().lstrip(".")
-    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif", "webp": "image/webp"}.get(ext, "image/png")
-    encoded = base64.b64encode(image_path.read_bytes()).decode("ascii")
+def _tiles(image_path: Path, fine: bool = False) -> list[bytes]:
+    """JPEG tiles the vision model reads reliably, top to bottom.
+
+    Small scans stay whole (one tile). Tall pages split into full-width
+    bands with a small vertical overlap: a text line cut at one boundary
+    is complete in the neighbouring band (the duplicated overlap lines
+    stay for the human proofread — pagequality level=1).
+
+    fine=True: a 2-column grid instead — each tile ~0.9MP, roughly double
+    the per-character resolution of full-width bands (live-verified
+    2026-12-02: the masthead line the bands misread as «BERRARA» reads
+    «Palazzo Sciarra» on a dedicated crop). Tiles go row-major: left
+    column then right, row by row, so concatenation keeps reading order.
+    """
+    try:
+        from PIL import Image
+    except ImportError:
+        raise SystemExit("[ocr] Pillow richiesto per il tiling delle pagine grandi: pip install Pillow")
+    img = Image.open(image_path).convert("RGB")
+    w, h = img.size
+    buf = io.BytesIO()
+    if w * h <= _TILE_MAX_PIXELS:
+        img.save(buf, format="JPEG", quality=92)
+        return [buf.getvalue()]
+    if not fine:
+        n = max(2, math.ceil(w * h / _TILE_MAX_PIXELS))
+        band_h = math.ceil(h / n)
+        tiles: list[bytes] = []
+        for i in range(n):
+            top = i * band_h - _TILE_OVERLAP if i else 0
+            bottom = min(h, (i + 1) * band_h + _TILE_OVERLAP)
+            tile_buf = io.BytesIO()
+            img.crop((0, top, w, bottom)).save(tile_buf, format="JPEG", quality=92)
+            tiles.append(tile_buf.getvalue())
+        return tiles
+    # Fine grid: 2 columns × N rows, 40px overlap on both axes, row-major.
+    target = 900_000  # per-tile pixel budget (the live-verified sweet spot)
+    rows = max(2, math.ceil((w / 2) * h / target))
+    row_h = math.ceil(h / rows)
+    tiles = []
+    for r in range(rows):
+        top = r * row_h - _TILE_OVERLAP if r else 0
+        bottom = min(h, (r + 1) * row_h + _TILE_OVERLAP)
+        for c in range(2):
+            left = c * math.ceil(w / 2) - 40 if c else 0
+            right = min(w, (c + 1) * math.ceil(w / 2) + (40 if c == 0 else 0))
+            tile_buf = io.BytesIO()
+            img.crop((left, top, right, bottom)).save(tile_buf, format="JPEG", quality=92)
+            tiles.append(tile_buf.getvalue())
+    return tiles
+
+
+def _payload(image_bytes: bytes, model: str) -> dict:
+    encoded = base64.b64encode(image_bytes).decode("ascii")
     return {
         "model": model,
+        "max_tokens": 6000,
         "messages": [
             {
                 "role": "user",
                 "content": [
-                    {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{encoded}"}},
+                    {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{encoded}"}},
                     {"type": "text", "text": _PROMPT},
                 ],
             }
         ],
     }
+
+
+# Invisible/format characters the vision model emits as artifacts: zero-width
+# spaces, soft hyphens, bidi marks, variation selectors. Dropped; thin
+# spaces normalize to real spaces.
+_INVISIBLE = re.compile("[\u00ad\u200b\u200e\u200f\u2028\u2029\ufeff\ufe00-\ufe0f]")
+_THIN_SPACE = re.compile("[\u2009\u202f\u205f]")
+
+# Script and symbol blocks that never appear in this archive's material
+# (Italian period newspapers): every writing system beyond Latin — greek,
+# cyrillic, hebrew, arabic, ALL indic scripts (devanagari, bengali, tamil,
+# telugu, kannada, malayalam…), thai, tibetan, myanmar, georgian, hangul,
+# CJK, kana — plus circled numbers (①②), arrows, math, dingbats, emoji,
+# fullwidth forms. Live-verified 2026-12-02: the model splices these into
+# real text exactly where the print is unreadable.
+_FOREIGN_SCRIPT = re.compile(
+    "[\u0370-\u03ff\u0400-\u04ff\u0590-\u05ff\u0600-\u08ff"
+    "\u0900-\u109f\u10a0-\u10ff\u1100-\u11ff\u1780-\u18af"
+    "\u2190-\u21ff\u2200-\u22ff\u2300-\u23ff\u2400-\u245f\u2460-\u24ff"
+    "\u2500-\u259f\u2600-\u27bf\u2b00-\u2bff"
+    "\u3001-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff"
+    "\uff00-\uffef\U0001F000-\U0001FAFF]+"
+)
 
 
 def _transcription(response: dict) -> str:
@@ -100,6 +185,47 @@ def _transcription(response: dict) -> str:
     content = (choices[0].get("message") or {}).get("content")
     if not isinstance(content, str) or not content.strip():
         raise RuntimeError("risposta OCR senza testo")
+    # Foreign-script runs are vision-model artifacts on degraded print: mark
+    # the unreadable spot honestly instead of keeping alien glyphs. The
+    # ideographic space (\u3000) is whitespace, normalize it to a real space
+    # before the strip so it never becomes an illegibile marker.
+    content = content.replace("\u3000", " ")
+    content = _THIN_SPACE.sub(" ", content)
+    content = _INVISIBLE.sub("", content)
+    content = _FOREIGN_SCRIPT.sub("[illegibile]", content)
+    # Underscore artifacts: runs of underscore-bearing tokens («pulle_ Je jix_
+    # iix_ iix_») are the model's confabulation on unreadable areas; long
+    # underscore runs (_______________) are its rendering of table rules;
+    # a lone embedded underscore («16_30») is one unreadable character.
+    content = re.sub(r"(?:\S*_\S*[ \t]*){2,}", "[illegibile] ", content)
+    content = re.sub(r"_{2,}", " ", content)
+    content = content.replace("_", "[illegibile]")
+    # A line carrying several illegibile markers and almost no real text
+    # («pulle[illegibile] Je [illegibile]») is the model's confabulation on an
+    # unreadable area: the honest form is one marker for the whole line.
+    # Real content lines (e.g. «Milano - 16[illegibile]30") carry one marker
+    # at most and stay untouched.
+    cleaned_lines = []
+    for line in content.split("\n"):
+        if line.count("[illegibile]") >= 2:
+            real = len(re.sub(r"[^\wà-ÿ]", "", line.replace("[illegibile]", "")))
+            if real <= 7:
+                cleaned_lines.append("[illegibile]")
+                continue
+        cleaned_lines.append(line)
+    content = "\n".join(cleaned_lines)
+    # Normalize marker variants and collapse runs: the model emits
+    # [illegibile]—[illegibile]，[illegibile] chains on fully unreadable
+    # areas — one marker is the honest, Wikisource-friendly form.
+    content = re.sub(r"\[illeg[a-z]*\]", "[illegibile]", content, flags=re.IGNORECASE)
+    content = re.sub(r"(?:\[illegibile\][\s\u2014\u2013-]*){2,}", "[illegibile] ", content)
+    # markdown artifacts the vision model emits despite the prompt (bold
+    # markers, heading hashes) — they must not reach Wikisource wikitext.
+    # Mid-line # runs (e.g. «31##ore##2005») are the model's fragment
+    # separators: hashes never appear in period newspaper typography.
+    content = content.replace("**", "")
+    content = re.sub(r"^#{1,6}\s*", "", content, flags=re.MULTILINE)
+    content = content.replace("#", " ")
     return content.strip()
 
 
@@ -116,7 +242,7 @@ def _claims(folder: Path) -> tuple[list, Path]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OCR transcription of the folder's scans (default deepseek-ocr-2 via regolo, env-configured)."
+        description="OCR transcription of the folder's scans (default mistral-small-4-119b via regolo, env-configured)."
     )
     parser.add_argument("folder", help="Material folder (needs facts.json)")
     parser.add_argument(
@@ -127,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Transcribe only this image basename (repeatable; must be claimed by an item)",
     )
     parser.add_argument("--apply", action="store_true", help="Write the transcriptions into facts.json (ocr_texts per item)")
+    parser.add_argument("--fine-grid", action="store_true", help="2-column tile grid (~0.9MP per tile): double per-character resolution for degraded pages")
     parser.add_argument("--timeout", type=int, default=600, help="Per-request timeout in seconds (default 600)")
     args = parser.parse_args(argv)
 
@@ -140,25 +267,33 @@ def main(argv: list[str] | None = None) -> int:
     folder = Path(args.folder)
     items, facts_path = _claims(folder)
 
+    # Claimed images keyed by the full folder-prefixed path (the facts.json
+    # contract, e.g. "Giornali/La-Fiamma/1.jpg"); a basename key maps to the
+    # last item claiming it (legacy flat folders).
     claimed: dict[str, int] = {}
+    by_basename: dict[str, str] = {}
     for index, item in enumerate(items):
         for img in item.get("images", []):
-            claimed[img.split("/")[-1]] = index
+            claimed[img] = index
+            by_basename[img.split("/")[-1]] = img
     if not claimed:
         print("[ocr] nessuna immagine reclamata in facts.json", file=sys.stderr)
         return 1
 
     if args.files:
-        unknown = [name for name in args.files if name not in claimed]
+        resolved: list[str] = []
+        unknown: list[str] = []
+        for name in args.files:
+            if name in claimed:
+                resolved.append(name)
+            elif name in by_basename:
+                resolved.append(by_basename[name])
+            else:
+                unknown.append(name)
         if unknown:
             print(f"[ocr] file non reclamati dal pacchetto: {', '.join(unknown)}", file=sys.stderr)
             return 1
-        ordered: list[str] = []
-        seen: set[str] = set()
-        for name in args.files:
-            if name not in seen:
-                seen.add(name)
-                ordered.append(name)
+        ordered = list(dict.fromkeys(resolved))
     else:
         ordered = sorted(claimed)
 
@@ -166,15 +301,21 @@ def main(argv: list[str] | None = None) -> int:
     collected: dict[str, str] = {}
     failures: list[str] = []
     for name in ordered:
-        image_path = folder / name
+        image_path = Path(name) if Path(name).exists() else folder / name.split("/")[-1]
         if not image_path.exists():
-            print(f"[ERRORE] {name}: file assente in {folder}")
+            print(f"[ERRORE] {name}: file assente")
             failures.append(name)
             continue
         print(f"[OCR] {name} …", flush=True)
         try:
-            response = _post(_payload(image_path, model), api_key, base_url, args.timeout)
-            text = _transcription(response)
+            parts: list[str] = []
+            tiles = _tiles(image_path, fine=args.fine_grid)
+            for j, tile in enumerate(tiles, 1):
+                if len(tiles) > 1:
+                    print(f"  [banda {j}/{len(tiles)}] …", flush=True)
+                response = _post(_payload(tile, model), api_key, base_url, args.timeout)
+                parts.append(_transcription(response))
+            text = "\n\n".join(parts)
         except RuntimeError as error:
             print(f"[ERRORE] {name}: {error}")
             failures.append(name)

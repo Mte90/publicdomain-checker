@@ -150,3 +150,32 @@ def test_language_emission_p407(monkeypatch):
     verdict["extracted_facts"]["visible_text_lang"] = None
     block2 = wikidata.build(verdict, {"categories": []})
     assert not [s for s in block2["statements"] if s["property"] == "P407"]
+
+
+def test_p180_miner_also_searches_ocr_texts(monkeypatch):
+    """Mentions living only in the per-side ocr_texts (not in the visible_text
+    summary) must still become P180 statements — newspaper sides carry entities
+    the front-page summary omits."""
+    def fake_cache():
+        return {
+            "note": "test",
+            "names": {
+                "Trevi": {"qid": "Q123456", "label_it": "Trevi", "label_en": "Trevi", "result": "ok", "checked": "2026-12-02"},
+            },
+        }
+
+    monkeypatch.setattr(catalogs, "_load_wd_cache", fake_cache)
+    verdict = {
+        "file": "giornali/x/1.jpg",
+        "status": "public_domain",
+        "extracted_facts": {
+            "document_type": "newspaper",
+            "visible_text": "IL MESSAGGERO - 3 DICEMBRE 1930 - cronaca",
+            "ocr_texts": {"giornali/x/3.jpg": "onoranze funebri a Trevi"},
+            "images": ["giornali/x/1.jpg"],
+            "reference_year": 1930,
+        },
+    }
+    block = wikidata.build(verdict, {"depicts": []})
+    p180_values = [s["value"] for s in block["statements"] if s["property"] == "P180"]
+    assert "Trevi" in p180_values

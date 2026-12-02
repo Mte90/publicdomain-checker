@@ -1,6 +1,6 @@
 {
   "note": "Name → Wikidata QID lookups. This is the only source of QIDs; maintained via the update/resolve flow.",
-  "fetched": "2026-12-01",
+  "fetched": "2026-12-02",
   "names": {
     "Raffaele Merry del Val": {
       "qid": "Q507540",
@@ -1412,6 +1412,453 @@
       "label_en": "Palazzo Dosi Delfini",
       "result": "ok",
       "checked": "2026-12-01"
+    },
+    "Il Messaggero": {
+      "qid": "Q1658225",
+      "label_it": "Il Messaggero",
+      "label_en": "Il Messaggero",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "Il Giornale d'Italia": {
+      "qid": "Q3792749",
+      "label_it": "Il Giornale d'Italia",
+      "label_en": "Il Giornale d'Italia",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "La Tribuna": {
+      "qid": "Q3821253",
+      "label_it": "La Tribuna",
+      "label_en": "La Tribuna",
+      "result": "ok",
+      "checked": "2026-12-01"
+    },
+    "Umbria": {
+      "qid": "Q1280",
+      "label_it": "Umbria",
+      "label_en": "Umbria",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Tripolitania": {
+      "qid": "Q192435",
+      "label_it": "Tripolitania",
+      "label_en": "Tripolitania",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Pesaro": {
+      "qid": "Q13134",
+      "label_it": "Pesaro",
+      "label_en": "Pesaro",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Siria": {
+      "qid": "Q858",
+      "label_it": "Siria",
+      "label_en": "Syria",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Damasco": {
+      "qid": "Q3766",
+      "label_it": "Damasco",
+      "label_en": "Damascus",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Locarno": {
+      "qid": "Q11935",
+      "label_it": "Locarno",
+      "label_en": "Locarno",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Firenze": {
+      "qid": "Q2044",
+      "label_it": "Firenze",
+      "label_en": "Florence",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Gardone Riviera": {
+      "qid": "Q104619",
+      "label_it": "Gardone Riviera",
+      "label_en": "Gardone Riviera",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Spoleto": {
+      "qid": "Q20571",
+      "label_it": "Spoleto",
+      "label_en": "Spoleto",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Bevagna": {
+      "qid": "Q20144",
+      "label_it": "Bevagna",
+      "label_en": "Bevagna",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Terni": {
+      "qid": "Q8621",
+      "label_it": "Terni",
+      "label_en": "Terni",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Ceriano Laghetto": {
+      "qid": "Q41061",
+      "label_it": "Ceriano Laghetto",
+      "label_en": "Ceriano Laghetto",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Trevi": {
+      "qid": null,
+      "label_it": "Trevi",
+      "label_en": "Trevi",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q5475",
+          "label": "Treviso",
+          "description": "comune in Veneto, Italy"
+        },
+        {
+          "qid": "Q99912116",
+          "label": "Trevi",
+          "description": "family name"
+        },
+        {
+          "qid": "Q101685",
+          "label": "Treviglio",
+          "description": "Italian comune"
+        }
+      ],
+      "checked": "2026-12-02"
+    },
+    "Sabina": {
+      "qid": "Q779478",
+      "label_it": "Sabina",
+      "label_en": "Sabina",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Brasile": {
+      "qid": "Q155",
+      "label_it": "Brasile",
+      "label_en": "Brazil",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Bruxelles": {
+      "qid": "Q239",
+      "label_it": "Bruxelles",
+      "label_en": "Brussels",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Galilea": {
+      "qid": "Q83241",
+      "label_it": "Galilea",
+      "label_en": "Galilee",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Mia May": {
+      "qid": "Q90147",
+      "label_it": "Mia May",
+      "label_en": "Mia May",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Donatello": {
+      "qid": "Q37562",
+      "label_it": "Donatello",
+      "label_en": "Donatello",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Arduino Colasanti": {
+      "qid": "Q23855441",
+      "label_it": "Arduino Colasanti",
+      "label_en": "Arduino Colasanti",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Paul von Hindenburg": {
+      "qid": "Q2667",
+      "label_it": "Paul von Hindenburg",
+      "label_en": "Paul von Hindenburg",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Maurizio Level": {
+      "qid": "Q3301073",
+      "label_it": "Maurice Level",
+      "label_en": "Maurice Level",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Francesco De Pinedo": {
+      "qid": "Q1441020",
+      "label_it": "Francesco De Pinedo",
+      "label_en": "Francesco De Pinedo",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Italo Corradi": {
+      "qid": null,
+      "label_it": "Italo Corradi",
+      "label_en": "Italo Corradi",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q16566779",
+          "label": "Italo Corradino",
+          "description": "Italian association football player"
+        }
+      ],
+      "checked": "2026-12-02"
+    },
+    "Gabriele D'Annunzio": {
+      "qid": "Q193236",
+      "label_it": "Gabriele D'Annunzio",
+      "label_en": "Gabriele D'Annunzio",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Primo Carnera": {
+      "qid": "Q325449",
+      "label_it": "Primo Carnera",
+      "label_en": "Primo Carnera",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Benito Mussolini": {
+      "qid": "Q23559",
+      "label_it": "Benito Mussolini",
+      "label_en": "Benito Mussolini",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Cinema Sala Lumiere": {
+      "qid": null,
+      "label_it": "Cinema Sala Lumiere",
+      "label_en": "Cinema Sala Lumiere",
+      "result": "not_found",
+      "checked": "2026-12-02"
+    },
+    "Milite Ignoto": {
+      "qid": "Q2047436",
+      "label_it": "Tomba del Milite Ignoto",
+      "label_en": "Tomb of the Unknown Soldier",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Juventus": {
+      "qid": "Q1422",
+      "label_it": "Juventus FC",
+      "label_en": "Juventus FC",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "La Voce del Padrone": {
+      "qid": "Q3825053",
+      "label_it": "La voce del padrone",
+      "label_en": "La Voce del Padrone",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Palazzo Sciarra": {
+      "qid": "Q56650659",
+      "label_it": "Palazzo Sciarra Colonna di Carbognano",
+      "label_en": "Palazzo Sciarra Colonna di Carbognano",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "La Signora del Mondo": {
+      "qid": "Q1213389",
+      "label_it": "La signora del mondo",
+      "label_en": "The Mistress of the World",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Amore che spezza l'arco": {
+      "qid": null,
+      "label_it": "Amore che spezza l'arco",
+      "label_en": "Amore che spezza l'arco",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q133459388",
+          "label": "Amor breaking his bow",
+          "description": ""
+        }
+      ],
+      "checked": "2026-12-02"
+    },
+    "Palazzo Ducale di Pesaro": {
+      "qid": "Q3890046",
+      "label_it": "Palazzo Ducale",
+      "label_en": "Ducal Palace of Pesaro",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Patti di Locarno": {
+      "qid": "Q152925",
+      "label_it": "patto di Locarno",
+      "label_en": "Locarno Treaties",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Lady Harrington": {
+      "qid": "Q20002098",
+      "label_it": "Lady Harrington",
+      "label_en": "Lady Harrington",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Tempio della Fortuna Virile": {
+      "qid": "Q849241",
+      "label_it": "Tempio di Portuno",
+      "label_en": "Temple of Portunus",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Caffaro": {
+      "qid": null,
+      "label_it": "Caffaro",
+      "label_en": "Caffaro",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q2755441",
+          "label": "Caffaro di Rustico da Caschifellone",
+          "description": "Italian crusader"
+        },
+        {
+          "qid": "Q67416377",
+          "label": "Caffaro",
+          "description": "family name"
+        },
+        {
+          "qid": "Q640685",
+          "label": "Caffaro",
+          "description": "river in Italy"
+        }
+      ],
+      "checked": "2026-12-02"
+    },
+    "Maurice Level": {
+      "qid": "Q3301073",
+      "label_it": "Maurice Level",
+      "label_en": "Maurice Level",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Milano": {
+      "qid": "Q490",
+      "label_it": "Milano",
+      "label_en": "Milan",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Francia": {
+      "qid": "Q142",
+      "label_it": "Francia",
+      "label_en": "France",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Gardone": {
+      "qid": "Q104619",
+      "label_it": "Gardone Riviera",
+      "label_en": "Gardone Riviera",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Carnera": {
+      "qid": "Q325449",
+      "label_it": "Primo Carnera",
+      "label_en": "Primo Carnera",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Hindenburg": {
+      "qid": "Q2667",
+      "label_it": "Paul von Hindenburg",
+      "label_en": "Paul von Hindenburg",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "De Pinedo": {
+      "qid": "Q1441020",
+      "label_it": "Francesco de Pinedo",
+      "label_en": "Francesco de Pinedo",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "D'Annunzio": {
+      "qid": "Q193236",
+      "label_it": "Gabriele D'Annunzio",
+      "label_en": "Gabriele D'Annunzio",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Mussolini": {
+      "qid": "Q23559",
+      "label_it": "Benito Mussolini",
+      "label_en": "Mussolini",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Massimo Rinaldi": {
+      "qid": "Q19410153",
+      "label_it": "Massimo Rinaldi",
+      "label_en": "Massimo Rinaldi",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Italo Balbo": {
+      "qid": "Q1056",
+      "label_it": "Italo Balbo",
+      "label_en": "Italo Balbo",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Stati Uniti": {
+      "qid": "Q30",
+      "label_it": "Stati Uniti d'America",
+      "label_en": "United States",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Regno Unito": {
+      "qid": "Q145",
+      "label_it": "Regno Unito",
+      "label_en": "United Kingdom",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Gran Bretagna": {
+      "qid": "Q145",
+      "label_it": "Regno Unito",
+      "label_en": "United Kingdom",
+      "result": "ok",
+      "checked": "2026-12-02"
+    },
+    "Credito Italiano": {
+      "qid": "Q596970",
+      "label_it": "Credito Italiano",
+      "label_en": "Credito Italiano",
+      "result": "ok",
+      "checked": "2026-12-02"
     }
   }
 }

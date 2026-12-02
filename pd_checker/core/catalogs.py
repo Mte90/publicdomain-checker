@@ -1022,11 +1022,15 @@ def resolve_live(name: str) -> dict:
         {"status": "found"|"not_found"|"ambiguous", "qid": str|None, "candidates": [...]} 
     """
     outcome, qid, candidates = _live_resolve(name)
+    if outcome == "error":
+        # Errore di rete: nessuna scrittura in cache — "non trovato"
+        # sarebbe un dato falso, e l'errore non e' un verdetto sull'item.
+        return {"status": "error", "qid": None, "candidates": []}
     cache = _load_wd_cache()
     if outcome == "found":
         cache["names"][name] = {"qid": qid, "label_it": name, "label_en": name, "result": "ok", "checked": _today()}
         _save_wd_cache(cache)
-        return {"status": "found", "qid": qid, "candidates": []}
+        return {"status": "found", "qid": qid, "candidates": candidates}
     if outcome == "ambiguous":
         cache["names"][name] = {"qid": None, "label_it": name, "label_en": name, "result": "ambiguous", "candidates": candidates, "checked": _today()}
         _save_wd_cache(cache)
@@ -1128,13 +1132,15 @@ def _live_resolve(name: str) -> tuple[str, str | None, list]:
             data = json.loads(response.read().decode("utf-8"))
     except HTTPError as e:
         print(f"ERROR: HTTP {e.code} from Wikidata API: {e.reason}", file=sys.stderr)
-        return None
+        if e.code == 429:
+            print("ERROR: Wikidata API sovraccarica (rate limit) — attendi e riprova", file=sys.stderr)
+        return ("error", None, [])
     except URLError as e:
         print(f"ERROR: Failed to connect to Wikidata API: {e.reason}", file=sys.stderr)
-        return None
+        return ("error", None, [])
     except json.JSONDecodeError as e:
         print(f"ERROR: Invalid JSON response from API: {e}", file=sys.stderr)
-        return None
+        return ("error", None, [])
     
     results = data.get("search", [])
     if not results:
@@ -1144,7 +1150,10 @@ def _live_resolve(name: str) -> tuple[str, str | None, list]:
     qid = first.get("id")
     label = first.get("label") or ""
     if qid and str(qid).startswith("Q") and _normalize_for_match(label) == _normalize_for_match(name):
-        return ("found", qid, [])
+        # Porta label e descrizione al chiamante: l'evidenza semantica deve
+        # restare visibile (le collisioni di etichetta — «Siria» prenome,
+        # «Brasile» cognome — si smascherano solo dalla descrizione).
+        return ("found", qid, [{"qid": qid, "label": label, "description": first.get("description") or ""}])
     
     candidates = [
         {"qid": r.get("id"), "label": r.get("label") or "", "description": r.get("description") or ""}

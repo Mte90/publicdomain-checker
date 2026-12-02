@@ -386,6 +386,66 @@
     "Category:Palazzo Vecchiarelli (Rieti)": {
       "status": "exists",
       "checked": "2026-12-01"
+    },
+    "Category:La Tribuna (newspaper)": {
+      "status": "missing",
+      "checked": "2026-12-01"
+    },
+    "Category:Il Giornale d'Italia": {
+      "status": "missing",
+      "checked": "2026-12-01"
+    },
+    "Category:Italian newspapers": {
+      "status": "missing",
+      "checked": "2026-12-01"
+    },
+    "Category:La Fiamma": {
+      "status": "missing",
+      "checked": "2026-12-01"
+    },
+    "Category:Newspapers published in Rieti": {
+      "status": "missing",
+      "checked": "2026-12-01"
+    },
+    "Category:1921 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:1924 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:1925 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:1930 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:Il Messaggero": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:La Tribuna": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:Newspapers of Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:Italian magazines": {
+      "status": "missing",
+      "checked": "2026-12-01"
+    },
+    "Category:1923 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
+    },
+    "Category:Magazines of Italy": {
+      "status": "exists",
+      "checked": "2026-12-01"
     }
   }
 }

@@ -139,7 +139,7 @@ python3 -m pd_checker <subcommand>
 | `validate <folder>` | Check templates and entities in `verdicts.json` (offline) | No |
 | `preflight <folder> [--offline]` | Validate upload package before Commons upload (SHA1, duplicates, completeness) | Yes (default), No with `--offline` |
 | `push <folder> [--live] [--filename-prefix PREFIX]` | Upload ready items to Wikimedia Commons; after upload (and for our files already on Commons) it also attaches the package's structured data as SDC claims — missing ones only, idempotent; items without local files are skipped entirely | No (dry-run), Yes with `--live` |
-| `ocr <folder> [--file NAME]... [--apply]` | OCR transcription of the folder's scans via the regolo OCR endpoint (default `deepseek-ocr-2`, env-configured); `--apply` writes `ocr_texts` into facts.json | Yes |
+| `ocr <folder> [--file NAME]... [--apply]` | OCR transcription of the folder's scans via the regolo chat endpoint (default `mistral-small-4-119b`, tiled for large pages); `--apply` writes `ocr_texts` into facts.json | Yes |
 | `suggest-country [--language CODE] [--text TEXT] [--postmark TEXT] [--publisher TEXT]` | Ranked candidate jurisdictions from language/place/publisher evidence (the deterministic engine applies the same suggestions automatically when the country is undeclared) | No |
 | `verify-live <folder>` | Verify templates live against Commons API | Yes |
 | `update` | Refresh Commons template and Wikidata entity catalogs | Yes |
@@ -280,9 +280,9 @@ It never mutates anything.
 
 **Every item gets a content-themed Commons filename, authored by the extraction step as `content_title` in facts.json.
 The name answers “what IS this file” — never “which folder does it come from”.
-The tool appends the annata (the item's operative reference year) automatically at derivation time.**
+The tool appends the annata (the item's operative reference year) automatically at derivation time — but only when the title does not already contain it: a dated newspaper title like "La Fiamma, 30 ottobre 1921" stays single-year (owner report 2026-12-02).**
 
-- **Content formula** (when `content_title` is set): `<content_title> <year>.png` and `<content_title> <year> (retro).png`.
+- **Content formula** (when `content_title` is set): `<content_title> <year>.png` and `<content_title> <year> (retro).png`, with the year omitted when already present in the title.
   The `upload_prefix` is NOT glued to a content-titled name.
 - **No reference year**: the year part is simply omitted — never an empty gap.
 - **Retro sides**: always get the ` (retro)` suffix and their own minimal page, cross-linked via `other_versions`.
@@ -584,10 +584,9 @@ python3 -m pd_checker push Cardinale-Del-Val --live --filename-prefix "Merry del
 
 **Empty country fallback**: If a country code has no specific templates (e.g., VA for Vatican), the command prints a clear message and lists generic fallbacks (PD-old-70 for old works, PD-anon-70-EU for anonymous/EU works) instead of "Candidates (0)".
 
-## OCR transcription (regolo deepseek-ocr-2)
+## OCR transcription (regolo mistral-small-4-119b, tiled)
 
-Extraction transcribes what the vision model reads; when text is dense, tiny or partly illegible, the OCR model completes it.
-The `ocr` subcommand calls an OpenAI-compatible chat endpoint with the image inline:
+Transcriptions are COMPLETE, never summaries (owner directive 2026-12-02): every visible line must appear in the output. The `ocr` subcommand calls an OpenAI-compatible chat endpoint with the image inline:
 
 ```bash
 # Transcribe every scan claimed by facts.json (prints each transcription)
@@ -604,17 +603,26 @@ Configuration is environment-only (same policy as the Wikimedia credentials):
 
 - `PD_OCR_API_KEY` — required (falls back to `REGOLOAI_OPENCODE_API_KEY`)
 - `PD_OCR_BASE_URL` — default `https://api.regolo.ai/v1`
-- `PD_OCR_MODEL` — default `deepseek-ocr-2`
+- `PD_OCR_MODEL` — default `mistral-small-4-119b`
 
-With `--apply`, each side's transcription lands in the owning item's `ocr_texts` map (keyed by image basename; re-runs overwrite per file, idempotent).
+**Model choice matters** (live-tested 2026-12-02 on a dense 1930 Giornale d'Italia page): `mistral-small-4-119b` is the only regolo model that reads dense Italian newspaper pages reliably. `deepseek-ocr-2` hallucinates on them (mixed-language word salad, and empty output even on clean single-column crops), `gemma4-31b` loops on repeated phrases (×409 with the hardened prompt), and glm5.2/qwen3.5/gpt-oss are text-only. Multi-model transcription aggregation is therefore NOT possible on regolo today; `PD_OCR_BASE_URL` accepts any OpenAI-compatible endpoint if a second vision provider is ever wanted.
+
+**Foreign-glyph strip**: the vision model splices CJK/cyrillic/arabic/thai/hangul/greek glyph runs into real text exactly where the print is unreadable (live-verified 2026-12-02: 195 runs across 17 of 29 sides, runs 1-21 chars). `_transcription` replaces each run with `[illegibile]` (ideographic spaces normalize to spaces) — alien glyphs never reach the facts, the dashboard, or Wikisource wikitext.
+
+**Tiling**: pages over ~2.2 MP split into full-width vertical JPEG bands (48 px overlap) — a full-page request degrades transcription quality badly (invented masthead dates, word-salami tail), while ~2 MP bands keep it reliable. Small scans (postcards) stay whole: one tile, unchanged behavior. Band transcriptions join with a blank line; the duplicated overlap lines stay for the human proofread (pagequality level=1).
+
+With `--apply`, each side's transcription lands in the owning item's `ocr_texts` map (keyed by the image path as recorded in the item's `images` list — folder-prefixed; lookups fall back to the basename; re-runs overwrite per file, idempotent).
 Record the model in the run manifest for the dashboard's "Modelli e riferimenti" panel: if `run.json` was already filed into `pd_data/`, write it back at the folder root first — the pipeline re-reads that copy and files it again:
 
 ```json
-{"role": "Trascrizione OCR", "provider": "regolo", "model": "deepseek-ocr-2"}
+{"role": "Trascrizione OCR", "provider": "regolo", "model": "mistral-small-4-119b"}
 ```
 
-OCR transcriptions are REVIEW EVIDENCE, never legal facts: a year that only OCR surfaces is promoted by the human (`reference_year` + `date_evidence`), not by the engine.
-The Commons description prefers the front side's OCR transcription (full text); the dashboard shows every side's OCR plus the vision transcription, both complete.
+OCR transcriptions are REVIEW EVIDENCE, never legal facts: a year that only OCR surfaces is promoted by the human (`reference_year` + `date_evidence`), not by the engine. Machine OCR errors on small print (masthead years and issue numbers drift) are expected — the human proofread fixes them.
+
+**Post-OCR verification (owner directive 2026-12-02: «dobbiamo essere sicuri che sia tutto referenziato correttamente inclusa la trascrizione»)**: machine transcriptions of dense pages can hallucinate — three failure patterns seen live on the Giornali corpus: (1) repetition loops (a phrase repeated dozens of times — La Tribuna p.4 «General Gabb» ×49, absent from the scan), (2) anachronistic inventions (modern company names in a 1930 paper — «Alstom Power», «software», «ELKAB»), (3) invented passages grown around a real seed (a small «Varie da Paderno» item amplified into a full «Paderno Franciacorta» sports section with fabricated names). After every `ocr --apply` batch: run the contamination scan (worst-trigram repetition count ≥8 + modern-word filter), then visually verify flagged sides against the scans (observer subagent, image diff against the transcription claims) before trusting the text. A P180 built on a hallucinated mention is invalid — re-transcribe the side, then re-run the pipeline; entity candidates found only in contaminated text are never resolved. Genuinely illegible headlines stay [illegibile] — the model must never guess a reading (the GdI 3-Dic-1930 «rivolta ebrea in Galilea» headline is too degraded to read; the cataloging-session reading stays marked uncertain).
+
+The Commons description prefers the front side's OCR transcription (full text); the dashboard shows the vision summary FIRST (open — the richest overview) and every side's OCR below it, both complete.
 
 ## Facts schema (input)
 
@@ -626,7 +634,7 @@ The Commons description prefers the front side's OCR transcription (full text); 
   (Leo XIII lesson: a commemorative print must be typed photo
   with the technique stated in the description).
 - `content_title` (str|null): content-themed Commons filename stem authored by the extraction step — answers “what IS this file” (see “Naming Commons files”); unique within the package; edited in review like `reference_year`
-- `ocr_texts` (object|null): per-side OCR transcriptions written by `ocr --apply`, keyed by image basename; review evidence, never a source of legal facts
+- `ocr_texts` (object|null): per-side COMPLETE OCR transcriptions written by `ocr --apply`, keyed by image path (folder-prefixed, basename fallback); review evidence, never a source of legal facts
 - `owner_verdict` (object|null): the archive owner's explicit public-domain declaration — `{"template": "{{PD-Italy}}", "basis": "dichiarazione del proprietario (YYYY-MM-DD): …"}`.
   The engine applies it as the decision: status `public_domain`, the chosen template, provenance written in reason and notes; the term is NOT computed, the «tipo di documento» missing-data entry is cleared; non-copyright blockers (Artt.
   93/96-97) stay.
@@ -703,6 +711,7 @@ python3 -m pd_checker resolve "Grafiche Baroni - Milano" --live
 - `lookup(name)` → OFFLINE, cache-only (no network, no side effects)
 - `resolve(name, live=False)` → cache-first; if absent returns None WITHOUT creating an entry
 - `resolve(name, live=True)` → cache-first; if absent calls Wikidata API `wbsearchentities` with proper User-Agent, stores result, returns QID or None
+- **Network failure is not a verdict**: HTTP 429 / connection errors return a clean `error` state (exit 1, «API sovraccarica, riprova») and are NEVER cached as `not_found` — a rate limit says nothing about the item
 - **Ambiguous → `--confirm`**: after the human reviews the printed candidates, `resolve "<name>" --confirm <QID>` is the ONLY sanctioned cache write — it fetches it/en labels live and refuses invalid or nonexistent QIDs
 
 **P180 "raffigura" mining**: on every `run`, cached names appearing in an item's `visible_text` automatically become P180 depicts statements (the theatre, the issuer, the composers…).
@@ -975,3 +984,90 @@ This design ensures that when a user overrides the tool's caution, the audit tra
 ## Verification
 
 `python3 -m pytest pd_checker/tests -q` — the rule tables, the evidence guards, the upload policies, the catalogue guards and the dashboard structure are covered by tests.
+
+## Newspaper and periodical flow
+
+A complete issue is ONE item: `file` = the front page scan, `images` = all
+page scans in declared order, `content_title` = masthead + printed date
+(e.g. "La Fiamma, 30 ottobre 1921").
+The item is compiled into a single PDF with `pd_checker pdf <folder>`
+(\`pd_data/pdf/<title>.pdf\`, img2pdf lossless) — Commons and the
+it.wikisource Index want the PDF, not loose JPGs.
+The Commons PDF filename is the BARE content title — no upload_prefix is
+ever glued in the newspaper flow (owner directive 2026-12-02: the
+filename carries only the newspaper reference); the Indice:/Pagina:
+titles mirror it.
+After the Commons upload (`pd_checker push <folder> --pdf` uploads
+the compiled PDFs — same credentials flow, dry-run default, SDC
+attaches to the PDF), `pd_checker wikisource <folder>` emits the
+Indice: page wikitext per item (Proofreadpage_index_template, verified
+live on it.wikisource ns 110) into `pd_data/wikisource/<title>.wiki`.
+
+Two paths for getting the Index and Page: pages onto it.wikisource:
+1. **Manual paste** — the owner copies the generated `.wiki` files into the Indice: and Pagina: namespace.
+2. **`wikipost` subcommand** — `pd_checker wikipost <folder>` posts directly via MediaWiki API:
+   - Dry-run by default; `--live` requires an owner-only OAuth token (`PD_WS_OAUTH_TOKEN`, falling back to the Commons `PD_WM_OAUTH_TOKEN` — one Wikimedia token per account, valid on it.wikisource if the consumer's grants include page creation).
+   - Creates pages without overwriting (create-only guard).
+   - Skips items whose PDF is not yet on Commons (an Index without its Commons file renders a browsable-but-empty image area).
+   - Local `pd_data/wikisource/` files remain the manual fallback.
+
+**The 2026-12-01 hCaptcha API policy and `--manual`**: the WMF now requires an hCaptcha token for API edits from sessions without the `skipcaptcha` right (phab T430520; the right is exempt for autoconfirmed users in BROWSER sessions, but OAuth sessions do not carry it — grant-filtering). A CLI cannot produce the token, so `wikipost --live` fails with `{'captcha': {'type': 'hcaptcha', 'error': 'missing-token'}}` on page creation. The sanctioned workaround is `pd_checker wikipost <folder> --manual`: it generates `pd_data/wikisource/manual_publish.html` — a local control page with one «1. Copia il testo» + «2. Apri su Wikisource» pair per pending page (the link opens the EMPTY it.wikisource edit form; the owner pastes into the big textbox and clicks «Pubblica pagina» — the browser session passes the invisible hCaptcha natively). Already-created pages are detected via the read-only existence check and marked ✓. Long-term fix: request the `confirmed` group on it.wikisource (it carries skipcaptcha) or run a bot-flagged account, then `--live` works again. Commons is NOT affected: file uploads and SDC attaches (wbeditentity) pass without captcha.
+
+The two platforms host different things and both are used, in order:
+scans to Commons (one PDF per work), then transcription to
+it.wikisource (Indice: + Page: proofreading, linked to the PDF).
+US copyright binds every Wikimedia upload regardless of origin
+(servers in the USA): Commons and Wikisource both refuse a work that
+is still under the URAA term even when the source-country term has
+expired. A 1950s Italian newspaper is not uploadable until the
+US term (publication + 95) expires, even though the Italian term is
+spent.
+
+**Entity coverage for newspaper issues** (owner directive 2026-12-02,
+extending the «Copertura entità» review rule): every place, person or
+object MENTIONED in an issue's texts — cities, buildings, monuments,
+works, notable people — must be referenced in the item's metadata:
+a `raffigura` (P180) statement with a cache-verified QID, or an explicit
+escalation (`not_found` / `ambiguous`). Main cities also become Commons
+categories where the category exists. Mentions without a Wikidata item
+(local shops, private citizens) stay in the text — there is nothing to
+link. Resolve each name with `resolve "<name>" --live` (paced —
+Wikidata rate-limits), bring the ambiguous ones to the owner for
+`--confirm`, then add the statements to the item's `wikidata.statements`;
+the run-time P180 mining picks up cache-verified names automatically.
+
+### Naming conventions for Indice: and Pagina: pages (live-verified 2026-12-01)
+
+- **Indice: title** mirrors the Commons file name INCLUDING the `.pdf` extension — since the 2026-12-02 bare-title directive, no upload_prefix is glued:
+  `Indice:La Tribuna, 18 novembre 1925.pdf`
+  ↔ `File:La Tribuna, 18 novembre 1925.pdf`
+- **Pagina: title** follows the pattern:
+  `Pagina:<Commons file base incl. .pdf>/<N>` where N = 1..len(images).
+- **`|NomePagina=`** = the Commons file base WITHOUT the `.pdf` extension
+  (live: `Indice:X.pdf` has `NomePagina=X`).
+- **`|Immagine=`** = NUMERIC page number of the cover (live samples: `Immagine=1`, `Immagine=5`), never a filename.
+- **Page header `{{RigaIntestazione|<left>|<center>|<right>}}`**:
+  live periodical usage puts the PAGE NUMBER in the left cell,
+  the WORK TITLE in the center cell, right cell empty,
+  plain text without italics:
+  `{{RigaIntestazione|2|IL BUON CUORE|}}`.
+
+## The printed masthead beats the folder and the inventory
+
+The issue date and title printed on the scan are THE data.
+Folder names and owner lists can be wrong (verified 2026-12-01:
+"11-Set-1925" printed 11 November 1925; "3-Dic-1920" printed
+3 December 1930; "Il-Tempo/4-Feb-1923" was Giornale d'Italia).
+The vision extraction reports the printed dateline verbatim and the
+facts use it; folder names are never copied into metadata.
+Weekday consistency (e.g. "Mercoledì 11 ..." proves 11 Nov 1925,
+not 11 Sep) is admissible evidence.
+
+## Completeness audit via printed page numbers
+
+When numbered pages are visible, the extraction reports the printed
+sequence and the gaps: Umbria Verde, November 1924 carries pp. 161-176
+with 166-171 missing — three spreads the folder does not contain.
+The date evidence records which pages are present and which are
+missing; a "complete issue" claim in an inventory is never trusted
+without the printed sequence.

@@ -10,17 +10,20 @@ Non chiama mai un modello per decidere la legge, e non inventa mai un identifica
 
 ## Moduli
 
-Sette moduli. I cinque moduli di libreria vivono in `core/`; `python3 -m pd_checker` è l'unica superficie di comando.
+Moduli principali (la libreria vive in `core/`); `python3 -m pd_checker` è l'unica superficie di comando.
 
 - `__init__.py` — superficie del pacchetto. riesporta `evaluate`, `evaluate_many`, le tre costanti di stato e `RULE_TABLE_VERSION`.
-- `__main__.py` — l'unica riga di comando (14 sottocomandi), l'orchestrazione del pipeline e il cancello di preflight.
+- `__main__.py` — l'unica riga di comando (17 sottocomandi), l'orchestrazione del pipeline e il cancello di preflight.
 - `core/rules.py` — il valutatore deterministico: termini per paese più orchestrazione del motore. La sua docstring cita ogni fonte legale, articolo per articolo.
 - `core/catalogs.py` — i quattro cataloghi Wikimedia e la verifica live via API, dietro un'unica costante `DATA_DIR`.
 - `core/context.py` — contesto della cartella (provenienza, detentore dei diritti, paese, periodo), il suggerimento del paese da segnali di lingua e luogo, e la correlazione tra serie.
 - `core/wikidata.py` — costruisce le dichiarazioni Wikidata, la lista delle categorie e il manifest di caricamento a partire da verdetti e contesto.
 - `core/report.py` — genera la dashboard HTML statica di revisione (interfaccia in italiano; unico script: il tasto ESC chiude l'ingrandimento delle immagini).
 - `core/push.py` — l'invio a Commons via API: dry-run di default, credenziali solo da variabili d'ambiente, mai sovrascrive file esistenti.
-- `core/ocr.py` — la trascrizione OCR dei lati via endpoint OpenAI-compatibile (default deepseek-ocr-2 via regolo, tutto configurabile via ambiente); `ocr --apply` scrive `ocr_texts` nel pacchetto.
+- `core/ocr.py` — la trascrizione OCR dei lati via endpoint OpenAI-compatibile (default mistral-small-4-119b via regolo, tutto configurabile via ambiente); `ocr --apply` scrive `ocr_texts` nel pacchetto; le pagine grandi si dividono in bande (~2,2MP) e `--fine-grid` usa una griglia 2 colonne (~0,9MP/tile) per le pagine degradate; la pulizia automatica (script stranieri, markdown, confabulazioni con underscore) è incorporata.
+- `core/newspdf.py` — il flusso quotidiani/periodici: compila le scansioni di un item in un unico PDF (`pd_data/pdf/`, img2pdf senza ricodifica) come lo vogliono Commons e l'Indice di it.wikisource.
+- `core/wikisource.py` — genera localmente il wikitext della pagina Indice: di it.wikisource per item (Proofreadpage_index_template, ns 110) in `pd_data/wikisource/`; l'incollaggio su Wikisource è manuale.
+- `core/wikipost.py` — invia le pagine Indice:/Pagina: a it.wikisource via API MediaWiki: dry-run predefinito, --live solo col via dell'archivista, crea senza sovrascrivere, salta gli item il cui PDF non è ancora su Commons. `--manual` genera la pagina locale di pubblicazione assistita (per la policy hCaptcha del 2026-12-01 che blocca le modifiche via API senza diritto skipcaptcha: copia+apri nel browser, l'umano passa il captcha invisibile).
 
 ## File di dati
 

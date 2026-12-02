@@ -385,6 +385,20 @@ class TestFilenameDerivation:
         filename = push.derive_filename(sample_item, "Archivio Vecchiarelli", 1, 8)
         assert filename == "Invito Quirinale celebrazioni Mazzini 1949.jpg"
 
+    def test_derive_filename_content_title_year_not_duplicated(self, sample_item):
+        """A title that already ends with the annata does not repeat it (owner report 2026-12-02)."""
+        sample_item["extracted_facts"]["content_title"] = "La Fiamma, 30 ottobre 1921"
+        sample_item["extracted_facts"]["reference_year"] = 1921
+        filename = push.derive_filename(sample_item, "Archivio Vecchiarelli", 1, 8)
+        assert filename == "La Fiamma, 30 ottobre 1921.jpg"
+
+    def test_derive_filename_content_title_year_mid_title_not_duplicated(self, sample_item):
+        """The annata anywhere in the title (not only at the end) suppresses the append."""
+        sample_item["extracted_facts"]["content_title"] = "Annata 1925 - N. 4"
+        sample_item["extracted_facts"]["reference_year"] = 1925
+        filename = push.derive_filename(sample_item, "Archivio", 2, 8)
+        assert filename == "Annata 1925 - N. 4.jpg"
+
     def test_derive_filename_content_title_no_year(self, sample_item):
         """Content title without a reference year omits the annata — no gap."""
         sample_item["extracted_facts"]["content_title"] = "Locandina Ave Maria - Rieti"

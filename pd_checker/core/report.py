@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import context
 from .push import derive_filename
+from .newspdf import safe_name
 
 
 def _escape(s: str | None) -> str:
@@ -1048,8 +1049,59 @@ def _generate_html(verdicts: list[dict], images_base: str | None, ctx: any, run_
     .main-content:has(#filter-status-uncertain:checked) .card:not(.filter-status-uncertain) {{ display: none; }}
     .main-content:has(#filter-upload-ready:checked) .card:not(.filter-upload-ready) {{ display: none; }}
     .main-content:has(#filter-upload-review:checked) .card:not(.filter-upload-review) {{ display: none; }}
-    .main-content:has(#filter-upload-no:checked) .card:not(.filter-upload-no) {{ display: none; }}
-  '''
+     .main-content:has(#filter-upload-ready:checked) .card:not(.filter-upload-ready) {{ display: none; }}
+     .main-content:has(#filter-upload-review:checked) .card:not(.filter-upload-review) {{ display: none; }}
+     .main-content:has(#filter-upload-no:checked) .card:not(.filter-upload-no) {{ display: none; }}
+     /* Flusso giornali block */
+     .flusso-giornali-block {{
+       background: var(--bg-main);
+       border: 1px solid var(--border-soft);
+       border-radius: var(--radius-sm);
+       padding: var(--spacing-sm) var(--spacing-md);
+       margin-bottom: var(--spacing-md);
+     }}
+     .flusso-giornali-block .block-title {{
+       margin: 0 0 var(--spacing-sm) 0;
+       font-size: 0.75rem;
+       text-transform: uppercase;
+       letter-spacing: 0.05em;
+       color: var(--text-muted);
+       border-bottom: 1px solid var(--border-soft);
+       padding-bottom: 0.25rem;
+     }}
+     .flusso-row {{
+       display: flex;
+       align-items: center;
+       gap: var(--spacing-sm);
+       font-size: 0.85rem;
+       margin: 0.3rem 0;
+     }}
+     .flusso-label {{
+       font-weight: 600;
+       color: var(--text-muted);
+       min-width: 120px;
+     }}
+     .flusso-check {{
+       font-weight: 700;
+       width: 20px;
+       text-align: center;
+     }}
+     .flusso-check.ok {{
+       color: var(--status-ok);
+     }}
+     .flusso-check.missing {{
+       color: var(--status-error);
+     }}
+     .flusso-filename {{
+       color: var(--text-main);
+       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+       font-size: 0.8rem;
+     }}
+     .flusso-value {{
+       font-weight: 600;
+       color: var(--accent-primary);
+     }}
+   '''
     
     # Sorters
     sorted_verdicts = sorted(verdicts, key=_sort_key)
@@ -1272,23 +1324,25 @@ def _generate_html(verdicts: list[dict], images_base: str | None, ctx: any, run_
                 date_html += '<p class="date-line">Nessun dato disponibile</p>'
             date_html += '</div>'
             
-            # Full transcription panel: OCR per side plus the vision transcription,
-            # both complete — the dashboard is the review evidence surface
+            # Full transcription panel: the vision summary FIRST (open — it is
+            # the richest overview), then the per-side OCR details below.
+            # The dashboard is the review evidence surface.
             transcription_parts = []
+            vision_text = ef.get("visible_text") or ""
+            if vision_text:
+                transcription_parts.append(
+                    f'<details class="ocr-side" open><summary>Trascrizione visione (riassunto)</summary>'
+                    f'<pre class="transcription">{html.escape(vision_text).replace("|", chr(10))}</pre></details>'
+                )
             ocr_map = ef.get("ocr_texts") or {}
             for img in (ef.get("images") or []):
-                side_text = ocr_map.get(img.split("/")[-1])
+                # Try full key first (folder-prefixed), then basename — mirrors wikisource.py contract
+                side_text = ocr_map.get(img) or ocr_map.get(img.split("/")[-1])
                 if side_text:
                     transcription_parts.append(
                         f'<details class="ocr-side"><summary>{html.escape(img.split("/")[-1])} — trascrizione OCR</summary>'
                         f'<pre class="transcription">{html.escape(side_text).replace("|", chr(10))}</pre></details>'
                     )
-            vision_text = ef.get("visible_text") or ""
-            if vision_text:
-                transcription_parts.append(
-                    f'<details class="ocr-side" open><summary>Trascrizione visione</summary>'
-                    f'<pre class="transcription">{html.escape(vision_text).replace("|", chr(10))}</pre></details>'
-                )
             if transcription_parts:
                 transcription_html = f'<div class="transcription-block"><h4 class="block-title">Trascrizione</h4>{"".join(transcription_parts)}</div>'
             else:
@@ -1367,8 +1421,11 @@ def _generate_html(verdicts: list[dict], images_base: str | None, ctx: any, run_
             if not item_num.isdecimal():
                 item_num = "1"
             resolved_prefix = pkg_prefix or ctx_prefix
-            if resolved_prefix:
-                filename_source = "pubdom.json" if pkg_prefix else "contesto"
+            # Il nome a tema contenuto e' completo anche senza prefisso
+            # (direttiva 2026-12-02: nessun prefisso incollato ai PDF).
+            has_content_title = bool((v.get("extracted_facts", {}).get("content_title") or "").strip())
+            if resolved_prefix or has_content_title:
+                filename_source = "pubdom.json" if pkg_prefix else ("contesto" if ctx_prefix else "titolo del contenuto")
                 # Get total items count from package
                 total_items = len(items) if isinstance(items, list) else 1
                 # Check if item has multiple images (front + retro)
@@ -1377,7 +1434,10 @@ def _generate_html(verdicts: list[dict], images_base: str | None, ctx: any, run_
                 if isinstance(images, list) and len(images) > 1:
                     # Show both front and retro using derive_filename
                     front_name = derive_filename(v, resolved_prefix, item_num_int, total_items)
-                    retro_name = derive_filename(v, resolved_prefix, item_num_int, total_items).replace(".png", " (retro).png")
+                    # Il nome del retro segue la convenzione reale del push
+                    # (stem + " (retro)" + estensione effettiva, qualunque sia).
+                    _front_path = Path(front_name)
+                    retro_name = f"{_front_path.stem} (retro){_front_path.suffix}"
                     filename_html = f'<div class="filename-planned"><strong>Nome previsto su Commons:</strong><br>  Fronte: {html.escape(front_name)}<br>  Retro: {html.escape(retro_name)}<br><small>(da {filename_source})</small></div>'
                 else:
                     # Single image - use derive_filename
@@ -1450,6 +1510,72 @@ def _generate_html(verdicts: list[dict], images_base: str | None, ctx: any, run_
             else:
                 what_to_do_html = '<div class="what-to-do-block"><h4 class="block-title">Cosa fare adesso</h4><p class="no-action">Nessuna azione specifica richiesta</p></div>'
             
+            # Flusso giornali block: show ONLY when newspaper artifacts exist
+            # Check for compiled PDF and .wiki index file
+            ef = v.get("extracted_facts", {})
+            folder_prefix = Path(v.get("file", "")).parts[0] if v.get("file") else ""
+            content_title = ef.get("content_title") or v.get("content_title") or ""
+            safe_title = safe_name(content_title) if content_title else ""
+            
+            # Paths to check (relative to project root)
+            pdf_path = Path(folder_prefix) / "pd_data" / "pdf" / f"{safe_title}.pdf" if safe_title else None
+            wiki_path = Path(folder_prefix) / "pd_data" / "wikisource" / f"{safe_title}.wiki" if safe_title else None
+            
+            # Check existence (handle absolute vs relative paths)
+            pdf_exists = pdf_path.exists() if pdf_path and pdf_path.is_absolute() else (Path(pdf_path) if pdf_path else None) and (Path(pdf_path).exists() if pdf_path else False)
+            wiki_exists = wiki_path.exists() if wiki_path and wiki_path.is_absolute() else (Path(wiki_path) if wiki_path else None) and (Path(wiki_path).exists() if wiki_path else False)
+            
+            # Try relative to current working directory
+            if pdf_path and not pdf_exists:
+                pdf_exists = Path(pdf_path).exists()
+            if wiki_path and not wiki_exists:
+                wiki_exists = Path(wiki_path).exists()
+            
+            # Owner directive 2026-12-02: the planned Commons PDF name is
+            # the bare content title — no upload_prefix glued.
+            planned_filename = f"{safe_title}.pdf" if safe_title else ""
+            
+            # Calculate OCR stats
+            images_list = ef.get("images") or []
+            images_count = len(images_list)
+            ocr_count = 0
+            if images_list and ocr_map:
+                for img in images_list:
+                    if ocr_map.get(img) or ocr_map.get(img.split("/")[-1]):
+                        ocr_count += 1
+            
+            # Render block only if at least one artifact exists
+            if pdf_exists or wiki_exists:
+                pdf_check = "✓" if pdf_exists else "✗"
+                wiki_check = "✓" if wiki_exists else "✗"
+                ocr_ratio = f"{ocr_count}/{images_count}" if images_count > 0 else "0/0"
+                
+                flusso_giornali_html = f'''
+                <div class="flusso-giornali-block">
+                  <h4 class="block-title">Flusso giornali</h4>
+                  <div class="flusso-row">
+                    <span class="flusso-label">PDF compilato:</span>
+                    <span class="flusso-check {"ok" if pdf_exists else "missing"}">{pdf_check}</span>
+                    <span class="flusso-filename">{html.escape(safe_title)}.pdf</span>
+                  </div>
+                  <div class="flusso-row">
+                    <span class="flusso-label">Indice pianificato:</span>
+                    <span class="flusso-check {"ok" if wiki_exists else "missing"}">{wiki_check}</span>
+                    {f'<span class="flusso-filename">{html.escape(planned_filename)}</span>' if planned_filename else ''}
+                  </div>
+                  <div class="flusso-row">
+                    <span class="flusso-label">Pagine Pagina:</span>
+                    <span class="flusso-value">{images_count}</span>
+                  </div>
+                  <div class="flusso-row">
+                    <span class="flusso-label">OCR per pagina:</span>
+                    <span class="flusso-value">{ocr_ratio}</span>
+                  </div>
+                </div>
+                '''
+            else:
+                flusso_giornali_html = ""
+            
             card_html = f'''
             <div class="card {status_cls} {upload_cls}" id="item-{v['file']}">
               <div class="card-header">
@@ -1471,6 +1597,7 @@ def _generate_html(verdicts: list[dict], images_base: str | None, ctx: any, run_
                    </ul>
                 </section>
                 {what_to_do_html}
+                {flusso_giornali_html}
                 {date_html}
                 {transcription_html}
                 <div class="meta-row">

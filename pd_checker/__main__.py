@@ -157,13 +157,16 @@ def validate_item(
     
     sha1_results = {}
     for img in images:
-        # Image refs arrive as bare names or folder-prefixed ("Varie/x.png"),
-        # depending on the pipeline version that wrote them — both must resolve
-        # to the same file or the duplicate check silently skips the image.
+        # Image refs arrive as bare names, folder-prefixed ("Varie/x.png")
+        # or project-root-prefixed ("Giornali/sub/x.jpg") depending on the
+        # folder layout — all must resolve to the same file or the sha1
+        # duplicate check silently skips the image.
+        candidates = []
         if img.startswith("/"):
-            img_path = Path(img)
+            candidates.append(Path(img))
         else:
-            img_path = folder / img if (folder / img).exists() else folder / Path(img).name
+            candidates.extend([folder / img, Path(img), folder / Path(img).name])
+        img_path = next((c for c in candidates if c.exists()), candidates[0])
         sha1 = compute_sha1(img_path)
         if sha1:
             sha1_results[img] = sha1
@@ -594,7 +597,7 @@ def cmd_run(argv: list[str]) -> int:
         print(s)
 
     image_suffixes = (".jpg", ".jpeg", ".png", ".gif", ".webp")
-    images = [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in image_suffixes]
+    images = [p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in image_suffixes]
     root_files = [p.name for p in folder.iterdir() if p.is_file() and p.suffix.lower() not in image_suffixes]
     print(f"\n== Layout di {folder.name}/ ==")
     print("  " + (", ".join(sorted(root_files)) if root_files else "(solo immagini)"))
@@ -936,8 +939,15 @@ def cmd_resolve(argv: list[str]) -> int:
     outcome = resolve_live(args.name)
     status = outcome.get("status")
     
+    if status == "error":
+        print("Risoluzione non riuscita: API Wikidata non raggiungibile o sovraccarica (HTTP 429) — riprova tra poco")
+        return 1
     if status == "found":
         print(outcome.get("qid"))
+        # Evidenza per l'umano su stderr (lo stdout resta il QID puro per gli script):
+        # la descrizione smaschera le collisioni di etichetta.
+        for c in outcome.get("candidates") or []:
+            print(f"[info] {c.get('qid')} — {c.get('label')} — {c.get('description')}", file=sys.stderr)
         return 0
     if status == "ambiguous":
         print("Ricerca ambigua: nessun risultato con nome coincidente. Candidati (verifica tu su Wikidata):")
@@ -1036,6 +1046,7 @@ def main(argv: list[str] | None = None) -> int:
     ocr_parser.add_argument("folder", help="Material folder (needs facts.json)")
     ocr_parser.add_argument("--file", dest="files", action="append", metavar="NAME", help="Transcribe only this image basename (repeatable; must be claimed by an item)")
     ocr_parser.add_argument("--apply", action="store_true", help="Write the transcriptions into facts.json (ocr_texts per item)")
+    ocr_parser.add_argument("--fine-grid", action="store_true", help="2-column tile grid (~0.9MP per tile): double per-character resolution for degraded pages")
     ocr_parser.add_argument("--timeout", type=int, default=600, help="Per-request timeout in seconds (default 600)")
 
     # templates-enrich subcommand
@@ -1107,6 +1118,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Perform actual upload (default: dry-run)"
     )
+    push_parser.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Upload one compiled PDF per item (pd_data/pdf/) instead of the loose page scans"
+    )
 
     # suggest-country subcommand
     suggest_country_parser = subparsers.add_parser(
@@ -1139,6 +1155,47 @@ def main(argv: list[str] | None = None) -> int:
         help="Publisher string"
     )
 
+    pdf_parser = subparsers.add_parser(
+        "pdf",
+        help="Compile each item's scans into one PDF (pd_data/pdf/)",
+        description="Newspaper/booklet flow: one PDF per item under pd_data/pdf/, built with img2pdf from the item's scans in declared order."
+    )
+    pdf_parser.add_argument("folder", help="Package folder")
+    pdf_parser.add_argument(
+        "--only-ready",
+        action="store_true",
+        help="Only items whose pubdom upload flag is ready"
+    )
+
+    wikisource_parser = subparsers.add_parser(
+        "wikisource",
+        help="Emit it.wikisource Index wikitext per item (local files, no posting)",
+        description="Writes pd_data/wikisource/<title>.wiki with the Indice: page wikitext (Proofreadpage_index_template) for each item; paste them into it.wikisource manually."
+    )
+    wikisource_parser.add_argument("folder", help="Package folder")
+    wikisource_parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Include items not flagged ready"
+    )
+
+    wikipost_parser = subparsers.add_parser(
+        "wikipost",
+        help="Post Indice:/Pagina: pages to it.wikisource via MediaWiki API",
+        description="Dry-run default; --live requires PD_WS_OAUTH_TOKEN. Creates pages without overwriting. Skips items whose PDF is not yet on Commons."
+    )
+    wikipost_parser.add_argument("folder", help="Package folder")
+    wikipost_parser.add_argument(
+        "--live",
+        action="store_true",
+        help="Perform actual posting (default: dry-run)"
+    )
+    wikipost_parser.add_argument(
+        "--manual",
+        action="store_true",
+        help="Generate the browser-assisted publish page (for the hCaptcha policy that blocks pure-API edits)"
+    )
+
     args = parser.parse_args(argv)
 
     if args.command is None:
@@ -1156,6 +1213,8 @@ def main(argv: list[str] | None = None) -> int:
             tail += ["--file", name]
         if args.apply:
             tail.append("--apply")
+        if getattr(args, "fine_grid", False):
+            tail.append("--fine-grid")
         tail += ["--timeout", str(args.timeout)]
         return _ocr.main(tail)
     elif args.command == "validate":
@@ -1314,6 +1373,8 @@ def main(argv: list[str] | None = None) -> int:
         push_argv = [args.folder]
         if args.filename_prefix:
             push_argv.extend(["--filename-prefix", args.filename_prefix])
+        if args.pdf:
+            push_argv.append("--pdf")
         if args.live:
             push_argv.append("--live")
         return push.cmd_push(push_argv, live=args.live)
@@ -1330,6 +1391,26 @@ def main(argv: list[str] | None = None) -> int:
             print("\n[create-entity] Rigenero il pacchetto con i nuovi QID...")
             cmd_run([args.folder])
         return rc
+    elif args.command == "pdf":
+        from pd_checker.core import newspdf
+        argv_pdf = [args.folder]
+        if args.only_ready:
+            argv_pdf.append("--only-ready")
+        return newspdf.main(argv_pdf)
+    elif args.command == "wikisource":
+        from pd_checker.core import wikisource
+        argv_ws = [args.folder]
+        if args.all:
+            argv_ws.append("--all")
+        return wikisource.main(argv_ws)
+    elif args.command == "wikipost":
+        from pd_checker.core import wikipost
+        argv_wp = [args.folder]
+        if getattr(args, "manual", False):
+            argv_wp.append("--manual")
+        elif args.live:
+            argv_wp.append("--live")
+        return wikipost.main(argv_wp)
     else:
         parser.print_help()
         return 1

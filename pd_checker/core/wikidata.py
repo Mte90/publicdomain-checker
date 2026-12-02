@@ -352,7 +352,10 @@ def _build_statements(verdict: dict, ctx: dict) -> list[dict]:
     # Second, derive candidate subjects from item's visible_text by matching against EXISTING cache
     visible_text = extracted.get("visible_text") or ""
     visible_text_translation = extracted.get("visible_text_translation") or ""
-    text_to_search = f"{visible_text} {visible_text_translation}".lower()
+    # The per-side OCR transcriptions carry mentions the summary may omit
+    # (e.g. «Trevi» appears only in a Messaggero side's ocr_texts).
+    ocr_text = " ".join((extracted.get("ocr_texts") or {}).values())
+    text_to_search = f"{visible_text} {visible_text_translation} {ocr_text}".lower()
     
     if text_to_search:
         # Load cache and look for known entity names in the visible text

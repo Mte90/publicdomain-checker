@@ -218,7 +218,12 @@ def derive_filename(item: dict, prefix: str, item_number: int, total_items: int 
         safe_title = re.sub(r"\s*:\s*", " - ", title)
         safe_title = re.sub(r'[#<>\[\]{}|/\\?*"]+', "-", safe_title)
         safe_title = re.sub(r"\s{2,}", " ", safe_title).strip()
-        return f"{safe_title}{year_part}{ext}"
+        # A title that already carries the annata ("La Fiamma, 30 ottobre
+        # 1921") must not repeat it — the year is appended only when the
+        # name does not already contain it (owner report 2026-12-02).
+        if isinstance(year, int) and not re.search(rf"(?<!\d){year}(?!\d)", safe_title):
+            safe_title = f"{safe_title} {year}"
+        return f"{safe_title}{ext}"
 
     # Legacy prefix-based scheme: only for items without a content_title
     if total_items == 1:
@@ -536,6 +541,11 @@ def cmd_push(argv: list[str], live: bool = False) -> int:
         action="store_true",
         help="Disable tracking category"
     )
+    parser.add_argument(
+        "--pdf",
+        action="store_true",
+        help="Upload one compiled PDF per item (pd_data/pdf/) instead of the loose page scans; SDC attaches to the PDF"
+    )
     args = parser.parse_args(argv)
     
     folder = Path(args.folder)
@@ -733,9 +743,10 @@ def cmd_push(argv: list[str], live: bool = False) -> int:
         tracking_category = args.tracking_category
     
     # Process items - upload ALL images per item (front + back + any further sides)
+    pdf_mode = getattr(args, "pdf", False)
     print(f"\n== Push: {folder.name} ==")
     print(f"Items pronti: {len(ready_items)}")
-    print(f"Modalità: {'LIVE' if live else 'DRY-RUN'}")
+    print(f"Modalità: {'LIVE' if live else 'DRY-RUN'}{' — PDF' if pdf_mode else ''}")
     print(f"Prefix: {prefix}")
     print(f"Tracking category: {tracking_category if tracking_category else 'disabled'}")
     print()
@@ -748,6 +759,14 @@ def cmd_push(argv: list[str], live: bool = False) -> int:
         # Collect all planned filenames for pre-check
         planned_titles = []
         for item_num, item in ready_items:
+            if pdf_mode:
+                from .newspdf import safe_name
+                _facts = item.get("extracted_facts") or {}
+                _safe = safe_name(_facts.get("content_title") or Path(item.get("file", "")).stem)
+                # Direttiva 2026-12-02: il nome del PDF e' il solo titolo
+                # del contenuto — nessun prefisso d'archivio incollato.
+                planned_titles.append(f"{_safe}.pdf")
+                continue
             images = item.get("images") or []
             if not images:
                 images = [item.get("file", "")] if item.get("file") else []
@@ -783,6 +802,64 @@ def cmd_push(argv: list[str], live: bool = False) -> int:
         file_path = item.get("file", "")
         facts = item.get("extracted_facts") or {}
         image_names = facts.get("images") or []
+        
+        # PDF mode: one compiled PDF per item is THE file; SDC attaches to
+        # the PDF. The scan JPGs are never uploaded in this mode.
+        if pdf_mode:
+            from .newspdf import safe_name
+            safe = safe_name(facts.get("content_title") or Path(file_path).stem)
+            pdf_path = folder / "pd_data" / "pdf" / f"{safe}.pdf"
+            # Direttiva 2026-12-02: nome su Commons = solo il titolo del
+            # giornale, senza prefisso d'archivio.
+            pdf_filename = f"{safe}.pdf"
+            if not pdf_path.exists():
+                print(f"[SKIP] {file_path}: PDF non trovato ({pdf_path}) — compila con 'pd_checker pdf'")
+                results.append({"item": item_num, "status": "skip", "reason": "pdf not found"})
+                continue
+            wikitext = build_wikitext(item, other_versions=None, tracking_category=tracking_category)
+            comment = "Upload da pd-checker (PDF compilato dalle scansioni d'archivio)"
+            if live:
+                if pdf_filename in existing_titles:
+                    print(f"[SKIP] {pdf_filename}: gia' presente su Commons — non toccato")
+                    results.append({"item": item_num, "status": "exists", "filename": pdf_filename})
+                else:
+                    print(f"[UPLOAD] {pdf_filename}...")
+                    success, response = upload_file(opener, pdf_path, pdf_filename, wikitext, comment, csrf_token, credentials)
+                    if success:
+                        print(f"  OK: {pdf_filename}")
+                        results.append({"item": item_num, "status": "success", "filename": pdf_filename})
+                    else:
+                        error_detail = response.get("error", "unknown error") if isinstance(response, dict) else str(response)
+                        print(f"  FAILED: {error_detail}")
+                        results.append({"item": item_num, "status": "failed", "error": str(error_detail), "filename": pdf_filename})
+                time.sleep(0.5)
+            else:
+                print(f"[DRY-RUN] {pdf_filename}")
+                print(f"  File: {pdf_path}")
+                for line in wikitext.split("\n")[:10]:
+                    print(f"    {line}")
+                if len(wikitext.split("\n")) > 10:
+                    print(f"    ... ({len(wikitext.splitlines()) - 10} righe successive)")
+                print(f"  Comment: {comment}")
+                print()
+                results.append({"item": item_num, "status": "dry-run", "filename": pdf_filename})
+            statements = (item.get("wikidata") or {}).get("statements", [])
+            if live:
+                pdf_uploaded = any(
+                    r.get("item") == item_num and r.get("status") == "success" and r.get("filename") == pdf_filename
+                    for r in results
+                )
+                if pdf_uploaded or pdf_filename in existing_titles:
+                    _attach_sdc_claims(opener, statements, pdf_filename, item_num, csrf_token, credentials)
+                else:
+                    eligible = _sdc_eligible(statements)
+                    if eligible:
+                        print(f"[SDC] {pdf_filename}: file non su Commons, {eligible} claim non aggiunti")
+            else:
+                eligible = _sdc_eligible(statements)
+                if eligible:
+                    print(f"[SDC] {pdf_filename}: {eligible} claim dal pacchetto (in --live aggiunti solo se mancanti)")
+            continue
         
         # Fallback: no images in the facts — probe the file field (and its retro twin)
         if not image_names:
