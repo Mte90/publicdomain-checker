@@ -1047,6 +1047,7 @@ def main(argv: list[str] | None = None) -> int:
     ocr_parser.add_argument("--file", dest="files", action="append", metavar="NAME", help="Transcribe only this image basename (repeatable; must be claimed by an item)")
     ocr_parser.add_argument("--apply", action="store_true", help="Write the transcriptions into facts.json (ocr_texts per item)")
     ocr_parser.add_argument("--fine-grid", action="store_true", help="2-column tile grid (~0.9MP per tile): double per-character resolution for degraded pages")
+    ocr_parser.add_argument("--pre-scale", action="store_true", help="One request per page: resize oversized scans to the band budget first (large-print booklets, not dense newspapers)")
     ocr_parser.add_argument("--timeout", type=int, default=600, help="Per-request timeout in seconds (default 600)")
 
     # templates-enrich subcommand
@@ -1222,6 +1223,8 @@ def main(argv: list[str] | None = None) -> int:
             tail.append("--apply")
         if getattr(args, "fine_grid", False):
             tail.append("--fine-grid")
+        if getattr(args, "pre_scale", False):
+            tail.append("--pre-scale")
         tail += ["--timeout", str(args.timeout)]
         return _ocr.main(tail)
     elif args.command == "validate":

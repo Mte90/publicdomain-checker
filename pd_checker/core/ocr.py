@@ -86,13 +86,19 @@ def _post(payload: dict, api_key: str, base_url: str, timeout: int) -> dict:
     raise RuntimeError(f"richiesta OCR fallita dopo {_MAX_ATTEMPTS} tentativi")
 
 
-def _tiles(image_path: Path, fine: bool = False) -> list[bytes]:
+def _tiles(image_path: Path, fine: bool = False, pre_scale: bool = False) -> list[bytes]:
     """JPEG tiles the vision model reads reliably, top to bottom.
 
     Small scans stay whole (one tile). Tall pages split into full-width
     bands with a small vertical overlap: a text line cut at one boundary
     is complete in the neighbouring band (the duplicated overlap lines
     stay for the human proofread — pagequality level=1).
+
+    pre_scale=True resizes an oversized page down to the band budget
+    FIRST, so the whole page travels in ONE request: transcription does
+    not need archival resolution, and large-print booklets read reliably
+    at ~2.2MP — 7-band archival scans become 1 request each. Dense
+    pages (newspapers) should keep the default banding or --fine-grid.
 
     fine=True: a 2-column grid instead — each tile ~0.9MP, roughly double
     the per-character resolution of full-width bands (live-verified
@@ -106,6 +112,10 @@ def _tiles(image_path: Path, fine: bool = False) -> list[bytes]:
         raise SystemExit("[ocr] Pillow richiesto per il tiling delle pagine grandi: pip install Pillow")
     img = Image.open(image_path).convert("RGB")
     w, h = img.size
+    if pre_scale and w * h > _TILE_MAX_PIXELS:
+        scale = math.sqrt(_TILE_MAX_PIXELS / (w * h))
+        img = img.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
+        w, h = img.size
     buf = io.BytesIO()
     if w * h <= _TILE_MAX_PIXELS:
         img.save(buf, format="JPEG", quality=92)
@@ -254,6 +264,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--apply", action="store_true", help="Write the transcriptions into facts.json (ocr_texts per item)")
     parser.add_argument("--fine-grid", action="store_true", help="2-column tile grid (~0.9MP per tile): double per-character resolution for degraded pages")
+    parser.add_argument("--pre-scale", action="store_true", help="Resize oversized pages to the band budget first: one request per page instead of 5-7 bands — safe for large-print booklets, not for dense newspaper pages")
     parser.add_argument("--timeout", type=int, default=600, help="Per-request timeout in seconds (default 600)")
     args = parser.parse_args(argv)
 
@@ -309,7 +320,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[OCR] {name} …", flush=True)
         try:
             parts: list[str] = []
-            tiles = _tiles(image_path, fine=args.fine_grid)
+            tiles = _tiles(image_path, fine=args.fine_grid, pre_scale=args.pre_scale)
             for j, tile in enumerate(tiles, 1):
                 if len(tiles) > 1:
                     print(f"  [banda {j}/{len(tiles)}] …", flush=True)

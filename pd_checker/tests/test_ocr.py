@@ -158,6 +158,18 @@ def test_transcription_collapses_garbage_lines():
     assert text.count("[illegibile]") >= 2
 
 
+def test_pre_scale_single_request(tmp_path):
+    """--pre-scale: an oversized page resizes to the band budget -> ONE tile."""
+    from PIL import Image
+
+    big = tmp_path / "1.jpg"
+    Image.new("RGB", (4400, 3200), color=(100, 100, 100)).save(big, "JPEG")
+    tiles = ocr._tiles(big, pre_scale=True)
+    assert len(tiles) == 1
+    # without pre-scale the same page needs 7 bands
+    assert len(ocr._tiles(big)) == 7
+
+
 def test_tiles_fine_grid_doubles_resolution(tmp_path):
     """Fine grid: 2 columns × N rows, every tile under the ~0.9MP budget,
     full page covered, row-major order (left column before right)."""
