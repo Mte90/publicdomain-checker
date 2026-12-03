@@ -628,11 +628,15 @@ The Commons description prefers the front side's OCR transcription (full text); 
 
 - `file` (str), `document_type` — the IT dispatcher accepts ONLY:
   photo, postcard,
-  letter, newspaper, magazine, manuscript;
+  letter, newspaper, magazine, manuscript, book;
   any other value (print, holy_card, unknown…) falls into «Tipo di documento
   non riconosciuto» → missing-data request + low confidence + BLOCKED
   (Leo XIII lesson: a commemorative print must be typed photo
   with the technique stated in the description).
+  `book` (added 2026-12-03 for the scanned-books folders): a named author with
+  a death year follows the author term (Art. 25); anonymous or corporate
+  books follow 70 years from first publication (Artt. 26/27). The GB assessor
+  and the anonymous template suggestions treat `book` like a periodical.
 - `content_title` (str|null): content-themed Commons filename stem authored by the extraction step — answers “what IS this file” (see “Naming Commons files”); unique within the package; edited in review like `reference_year`
 - `ocr_texts` (object|null): per-side COMPLETE OCR transcriptions written by `ocr --apply`, keyed by image path (folder-prefixed, basename fallback); review evidence, never a source of legal facts
 - `owner_verdict` (object|null): the archive owner's explicit public-domain declaration — `{"template": "{{PD-Italy}}", "basis": "dichiarazione del proprietario (YYYY-MM-DD): …"}`.

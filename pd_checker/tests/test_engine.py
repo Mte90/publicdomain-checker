@@ -118,6 +118,53 @@ def test_periodical_collective():
     assert verdict["pd_year"] == 2021
 
 
+def test_book_anonymous_old_is_public_domain():
+    verdict = engine.evaluate(
+        _item(document_type="book", photo_classification=None, reference_year=1926),
+        current_year=2026,
+    )
+    assert verdict["status"] == engine.PUBLIC_DOMAIN
+    assert verdict["pd_year"] == 1997
+    assert "{{PD-anon-70-EU}}" in verdict["commons_templates"]
+    # 1926+70=1996: still protected in Italy on 1996-01-01 → URAA restored US
+    # copyright until 1926+95=2021 (expired) → PD-1996 does not apply.
+    assert "{{PD-1996}}" not in verdict["commons_templates"]
+
+
+def test_book_anonymous_recent_is_not_public_domain():
+    verdict = engine.evaluate(
+        _item(document_type="book", photo_classification=None, reference_year=1961),
+        current_year=2026,
+    )
+    assert verdict["status"] == engine.NOT_PUBLIC_DOMAIN
+    assert verdict["pd_year"] == 2032
+
+
+def test_book_named_author_uses_death_term():
+    verdict = engine.evaluate(
+        _item(
+            document_type="book",
+            photo_classification=None,
+            is_anonymous=False,
+            author="Autore Test",
+            author_death_year=1930,
+        ),
+        current_year=2026,
+    )
+    assert verdict["status"] == engine.PUBLIC_DOMAIN
+    assert verdict["pd_year"] == 2001
+    assert "{{PD-old-70}}" in verdict["commons_templates"]
+
+
+def test_book_anonymous_without_year_is_uncertain():
+    verdict = engine.evaluate(
+        _item(document_type="book", photo_classification=None, reference_year=None),
+        current_year=2026,
+    )
+    assert verdict["status"] == engine.UNCERTAIN
+    assert any("Anno di pubblicazione" in m for m in verdict["missing_data"])
+
+
 def test_unknown_type_is_uncertain():
     verdict = engine.evaluate(
         _item(document_type="unknown", photo_classification=None), current_year=2026

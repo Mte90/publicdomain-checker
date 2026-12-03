@@ -351,6 +351,8 @@ def _it(facts: dict, current_year: int) -> dict:
         return _it_letter(facts, current_year)
     if doc in ("newspaper", "magazine"):
         return _it_periodical(facts, current_year)
+    if doc == "book":
+        return _it_book(facts, current_year)
     if doc == "manuscript":
         return _it_text(facts, current_year)
     return _result(
@@ -691,6 +693,50 @@ def _it_periodical(facts: dict, current_year: int) -> dict:
                     templates=templates, confidence=_worst("medium", vlm))
 
 
+def _it_book(facts: dict, current_year: int) -> dict:
+    """Printed book: authored works follow the author term (Art. 25);
+    anonymous or corporate books follow the 70-years-from-publication
+    term for anonymous/collective printed works (Artt. 26/27)."""
+    vlm = facts.get("vlm_confidence") or "low"
+    ref_year = facts.get("reference_year")
+    author = facts.get("author")
+    death = facts.get("author_death_year")
+    is_anon = bool(facts.get("is_anonymous")) or facts.get("author_role") in ("printer", "publisher")
+
+    if author and death and not is_anon:
+        result = _result(pd_year=_pd_year(death, 70), legal_basis=[_ART_25])
+        templates, us_status, evidence_note = _apply_uraa_condition(
+            ["{{PD-old-70}}", "{{PD-1996}}"], result["pd_year"], current_year, facts, None, death)
+        if us_status:
+            result["notes"].append((f"Copyright negli Stati Uniti ripristinato dall'URAA (opera ancora protetta nel paese d'origine "
+                                   f"al 1° gennaio 1996): PD USA previsto dal {us_status['restored_until']}."))
+        elif evidence_note:
+            result["notes"].append(evidence_note)
+        return _settle(result, current_year,
+                       pd_reason=f"Libro di {author} (morto nel {death}): 70 anni dalla morte scaduti nel {result['pd_year']}.",
+                       npd_reason=f"Libro di {author} (morto nel {death}); scadenza nel {result['pd_year']}.",
+                       templates=templates, confidence=_worst("high", vlm))
+
+    if ref_year is None:
+        return _result(reason="Libro anonimo o collettivo senza anno di pubblicazione.",
+                       legal_basis=[_ART_26, _ART_27],
+                       missing_data=["Anno di pubblicazione del libro.",
+                                     "Oppure identificare l'autore (e la data di morte)."],
+                       confidence=_worst("low", vlm))
+    result = _result(pd_year=_pd_year(ref_year, 70), legal_basis=[_ART_26, _ART_27])
+    templates, us_status, evidence_note = _apply_uraa_condition(
+        ["{{PD-anon-70-EU}}", "{{PD-1996}}"], result["pd_year"], current_year, facts, None, ref_year)
+    if us_status:
+        result["notes"].append((f"Copyright negli Stati Uniti ripristinato dall'URAA (opera ancora protetta nel paese d'origine "
+                               f"al 1° gennaio 1996): PD USA previsto dal {us_status['restored_until']}."))
+    elif evidence_note:
+        result["notes"].append(evidence_note)
+    return _settle(result, current_year,
+                   pd_reason=f"Libro del {ref_year}: opera a stampa anonima o collettiva, 70 anni (Artt. 26/27) scaduti nel {result['pd_year']}.",
+                   npd_reason=f"Libro del {ref_year}; scadenza nel {result['pd_year']}.",
+                   templates=templates, confidence=_worst("medium", vlm))
+
+
 def _it_text(facts: dict, current_year: int) -> dict:
     vlm = facts.get("vlm_confidence") or "low"
     author = facts.get("author")
@@ -793,9 +839,9 @@ def _gb(facts: dict, current_year: int) -> dict:
                        missing_data=["Data di morte dell'autore o anno di realizzazione."],
                        confidence=_worst("low", vlm))
 
-    if doc in ("newspaper", "magazine"):
+    if doc in ("newspaper", "magazine", "book"):
         if ref_year is None:
-            return _result(reason="Periodico britannico senza anno.", legal_basis=[_CDPA_12_3],
+            return _result(reason="Periodico o libro britannico senza anno.", legal_basis=[_CDPA_12_3],
                            missing_data=["Anno di pubblicazione."], confidence=_worst("low", vlm))
         result = _result(pd_year=_pd_year(ref_year, 70), legal_basis=[_CDPA_12_3])
         return _settle(result, current_year,
@@ -1145,7 +1191,7 @@ def _candidate_templates(item: dict) -> list[dict]:
                 {"template": "{{PD-ItalyGov}}", "perche": "alternativa per opera della Pubblica Amministrazione (Art. 11): se non è atto ufficiale vale il termine delle opere di corpo pubblico"},
             ]
         return []
-    if item.get("is_anonymous") or role in ("printer", "publisher") or doc_type in ("newspaper", "magazine"):
+    if item.get("is_anonymous") or role in ("printer", "publisher") or doc_type in ("newspaper", "magazine", "book"):
         # Owner review choice: anonymous Italian printed works show BOTH the
         # country-specific tag and the community one as alternatives to pick from.
         return [
