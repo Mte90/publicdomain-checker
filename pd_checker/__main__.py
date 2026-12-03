@@ -1166,6 +1166,13 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Only items whose pubdom upload flag is ready"
     )
+    pdf_parser.add_argument(
+        "--downscale",
+        type=int,
+        metavar="PX",
+        default=None,
+        help="Cap each page's long side at PX pixels (JPEG q85) — use 3000 (~300 dpi) to stay under the Commons 100 MB limit"
+    )
 
     wikisource_parser = subparsers.add_parser(
         "wikisource",
@@ -1396,6 +1403,8 @@ def main(argv: list[str] | None = None) -> int:
         argv_pdf = [args.folder]
         if args.only_ready:
             argv_pdf.append("--only-ready")
+        if getattr(args, "downscale", None):
+            argv_pdf += ["--downscale", str(args.downscale)]
         return newspdf.main(argv_pdf)
     elif args.command == "wikisource":
         from pd_checker.core import wikisource
