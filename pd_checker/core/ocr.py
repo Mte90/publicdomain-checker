@@ -234,6 +234,9 @@ def _transcription(response: dict) -> str:
     # Mid-line # runs (e.g. «31##ore##2005») are the model's fragment
     # separators: hashes never appear in period newspaper typography.
     content = content.replace("**", "")
+    # code fences: the model sometimes wraps whole pages in ``` blocks —
+    # fences never appear in period newspaper typography
+    content = re.sub(r"^```[a-z]*\s*$", "", content, flags=re.MULTILINE)
     content = re.sub(r"^#{1,6}\s*", "", content, flags=re.MULTILINE)
     content = content.replace("#", " ")
     return content.strip()
