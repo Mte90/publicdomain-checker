@@ -1,7 +1,7 @@
 {
   "note": "Commons category existence cache. Offline lookup only; use --live preflight for live verification.",
   "source": "https://commons.wikimedia.org/w/api.php",
-  "fetched": "2026-12-01",
+  "fetched": "2026-12-07",
   "categories": {
     "Category:Rafael Merry del Val": {
       "status": "exists",
@@ -446,6 +446,250 @@
     "Category:Magazines of Italy": {
       "status": "exists",
       "checked": "2026-12-01"
+    },
+    "Category:Vittorio Emanuele III of Italy": {
+      "status": "missing",
+      "checked": "2026-12-03"
+    },
+    "Category:Elena of Italy": {
+      "status": "missing",
+      "checked": "2026-12-03"
+    },
+    "Category:Memorial cards": {
+      "status": "missing",
+      "checked": "2026-12-03"
+    },
+    "Category:Commemorative postcards": {
+      "status": "missing",
+      "checked": "2026-12-03"
+    },
+    "Category:Charitable organizations of Italy": {
+      "status": "missing",
+      "checked": "2026-12-03"
+    },
+    "Category:1930s postcards of Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1931 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1936 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1937 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1939 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1948 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1949 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1950 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Autographs": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Azione Cattolica": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Catholic Action": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Contigliano": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Elena of Montenegro": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Holy cards": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Letters": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Letters of Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Mattia Battistini": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Membership cards": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Membership cards of Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Terni": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Victor Emmanuel III of Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Holy cards from Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1914 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1915 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1918 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1926 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1928 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1933 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:1961 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Agricultural universities and colleges in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Cassa di Risparmio di Rieti": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Filippo Crispolti": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Grafting": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Grasslands": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Italian Libya": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Italy in World War I": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Locusts": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Royal Italian Army": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Savings banks in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Sheep": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Sonzogno (publishing house)": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Taxation in Italy": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Wheat": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Roma": {
+      "status": "exists",
+      "checked": "2026-12-03"
+    },
+    "Category:Agricultural law": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:Common land": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:Land tenure": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:1951 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:L'Osservatore Romano": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:Lazio": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:1952 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:1960 Summer Olympics": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:1962 in Italy": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:Alitalia": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:Fiat": {
+      "status": "exists",
+      "checked": "2026-12-07"
+    },
+    "Category:Newspaper advertising in Italy": {
+      "status": "exists",
+      "checked": "2026-12-07"
     }
   }
 }

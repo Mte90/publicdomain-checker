@@ -1,7 +1,7 @@
 {
   "note": "Wikidata property and item catalog for pd_checker validation. Fetched via wbgetentities API.",
   "source": "https://www.wikidata.org/w/api.php",
-  "fetched": "2026-12-01",
+  "fetched": "2026-12-07",
   "properties": {
     "P31": {
       "label_it": "istanza di",
@@ -484,6 +484,382 @@
     "Q2947665": {
       "label_it": "cattedre ambulanti di agricoltura",
       "label_en": ""
+    },
+    "Q963005": {
+      "label_it": "Mattia Battistini",
+      "label_en": "Mattia Battistini"
+    },
+    "Q224109": {
+      "label_it": "Contigliano",
+      "label_en": "Contigliano"
+    },
+    "Q150642": {
+      "label_it": "Vittorio Emanuele III di Savoia",
+      "label_en": "Victor Emmanuel III of Italy"
+    },
+    "Q87": {
+      "label_it": "Alessandria d'Egitto",
+      "label_en": "Alexandria"
+    },
+    "Q181530": {
+      "label_it": "Elena del Montenegro",
+      "label_en": "Elena of Montenegro"
+    },
+    "Q3318304": {
+      "label_it": "Azione Cattolica",
+      "label_en": "Azione Cattolica"
+    },
+    "Q8621": {
+      "label_it": "Terni",
+      "label_en": "Terni"
+    },
+    "Q1280": {
+      "label_it": "Umbria",
+      "label_en": "Umbria"
+    },
+    "Q20571": {
+      "label_it": "Spoleto",
+      "label_en": "Spoleto"
+    },
+    "Q490": {
+      "label_it": "Milano",
+      "label_en": "Milan"
+    },
+    "Q384221": {
+      "label_it": "battaglia del grano",
+      "label_en": "Battle for Grain"
+    },
+    "Q222958": {
+      "label_it": "innesto",
+      "label_en": "grafting"
+    },
+    "Q30121": {
+      "label_it": "pascolo",
+      "label_en": "pasture"
+    },
+    "Q2257793": {
+      "label_it": "Regio Esercito",
+      "label_en": "Royal Italian Army"
+    },
+    "Q29350771": {
+      "label_it": "Ovis aries",
+      "label_en": "Ovis aries"
+    },
+    "Q13134": {
+      "label_it": "Pesaro",
+      "label_en": "Pesaro"
+    },
+    "Q142": {
+      "label_it": "Francia",
+      "label_en": "France"
+    },
+    "Q192435": {
+      "label_it": "Tripolitania",
+      "label_en": "Tripolitania"
+    },
+    "Q193236": {
+      "label_it": "Gabriele D'Annunzio",
+      "label_en": "Gabriele D'Annunzio"
+    },
+    "Q20144": {
+      "label_it": "Bevagna",
+      "label_en": "Bevagna"
+    },
+    "Q2044": {
+      "label_it": "Firenze",
+      "label_en": "Florence"
+    },
+    "Q23559": {
+      "label_it": "Benito Mussolini",
+      "label_en": ""
+    },
+    "Q779478": {
+      "label_it": "Sabina",
+      "label_en": "Sabina"
+    },
+    "Q4013489": {
+      "label_it": "Vincenzo Rivera",
+      "label_en": "Vincenzo Rivera"
+    },
+    "Q110211550": {
+      "label_it": "Girolamo Azzi",
+      "label_en": "Girolamo Azzi"
+    },
+    "Q3770089": {
+      "label_it": "Giuseppe Bellucci",
+      "label_en": "Giuseppe Bellucci"
+    },
+    "Q3736394": {
+      "label_it": "Ezio Marchi",
+      "label_en": "Ezio Marchi"
+    },
+    "Q7357136": {
+      "label_it": "Rodolfo Benini",
+      "label_en": "Rodolfo Benini"
+    },
+    "Q57314": {
+      "label_it": "",
+      "label_en": ""
+    },
+    "Q3779193": {
+      "label_it": "Guido Bonarelli",
+      "label_en": "Guido Bonarelli"
+    },
+    "Q822983": {
+      "label_it": "Bernardo Dessau",
+      "label_en": "Bernhard Dessau"
+    },
+    "Q3610373": {
+      "label_it": "Alessandro Vivenza",
+      "label_en": "Alessandro Vivenza"
+    },
+    "Q125934857": {
+      "label_it": "Achille Grimaldi",
+      "label_en": "Achille Grimaldi"
+    },
+    "Q55035639": {
+      "label_it": "Carlo Fuschini",
+      "label_en": "Carlo Fuschini"
+    },
+    "Q55037845": {
+      "label_it": "Ercole Giacomini",
+      "label_en": "Ercole Giacomini"
+    },
+    "Q47113270": {
+      "label_it": "Eugenio Aruch",
+      "label_en": "Eugenio Aruch"
+    },
+    "Q11692818": {
+      "label_it": "Daniele Rosa",
+      "label_en": "Daniele Rosa"
+    },
+    "Q63292932": {
+      "label_it": "Pasquale Pasquini",
+      "label_en": "Pasquale Pasquini"
+    },
+    "Q61475106": {
+      "label_it": "Torquato Cuturi",
+      "label_en": "Torquato Cuturi"
+    },
+    "Q55072159": {
+      "label_it": "",
+      "label_en": "Rosa Sacchi"
+    },
+    "Q673645": {
+      "label_it": "uso civico",
+      "label_en": "Estovers"
+    },
+    "Q4227971": {
+      "label_it": "Proprietà collettiva",
+      "label_en": "collective ownership"
+    },
+    "Q223459": {
+      "label_it": "Borbona",
+      "label_en": "Borbona"
+    },
+    "Q3686508": {
+      "label_it": "Confagricoltura",
+      "label_en": "Confagricoltura"
+    },
+    "Q3661926": {
+      "label_it": "Cassa di Risparmio di Rieti",
+      "label_en": "Cassa di Risparmio di Rieti"
+    },
+    "Q153975": {
+      "label_it": "Alitalia",
+      "label_en": "Alitalia"
+    },
+    "Q8415": {
+      "label_it": "Giochi della XVII Olimpiade",
+      "label_en": "1960 Summer Olympics"
+    },
+    "Q27597": {
+      "label_it": "Fiat",
+      "label_en": "Fiat"
+    },
+    "Q1368377": {
+      "label_it": "EUR",
+      "label_en": "Esposizione Universale di Roma"
+    },
+    "Q746112": {
+      "label_it": "L'Osservatore Romano",
+      "label_en": "L'Osservatore Romano"
+    },
+    "Q159605": {
+      "label_it": "Tivoli",
+      "label_en": "Tivoli"
+    },
+    "Q242533": {
+      "label_it": "Civitavecchia",
+      "label_en": "Civitavecchia"
+    },
+    "Q13410": {
+      "label_it": "Latina",
+      "label_en": "Latina"
+    },
+    "Q13712": {
+      "label_it": "Tevere",
+      "label_en": "Tiber"
+    },
+    "Q539": {
+      "label_it": "",
+      "label_en": "Giuseppe Garibaldi"
+    },
+    "Q721738": {
+      "label_it": "Goffredo Mameli",
+      "label_en": "Goffredo Mameli"
+    },
+    "Q3839886": {
+      "label_it": "Luigi Mercantini",
+      "label_en": "Luigi Mercantini"
+    },
+    "Q723652": {
+      "label_it": "Pietro Micca",
+      "label_en": "Pietro Micca"
+    },
+    "Q699354": {
+      "label_it": "Nino Bixio",
+      "label_en": "Nino Bixio"
+    },
+    "Q181261": {
+      "label_it": "Carlo Alberto di Savoia",
+      "label_en": "Carlo Alberto I of Sardinia"
+    },
+    "Q735241": {
+      "label_it": "Carlo Pisacane",
+      "label_en": "Carlo Pisacane"
+    },
+    "Q670694": {
+      "label_it": "Giovanni Berchet",
+      "label_en": "Giovanni Berchet"
+    },
+    "Q333809": {
+      "label_it": "Luigi Cadorna",
+      "label_en": "Luigi Cadorna"
+    },
+    "Q1550449": {
+      "label_it": "Alpini",
+      "label_en": "Alpini"
+    },
+    "Q168691": {
+      "label_it": "Vittorio Emanuele II di Savoia",
+      "label_en": "Victor Emmanuel II of Italy"
+    },
+    "Q166092": {
+      "label_it": "Camillo Benso, conte di Cavour",
+      "label_en": "Camillo Benso di Cavour"
+    },
+    "Q581799": {
+      "label_it": "Francesco Ferrucci",
+      "label_en": "Francesco Ferrucci"
+    },
+    "Q623164": {
+      "label_it": "Cinque giornate di Milano",
+      "label_en": "Five Days of Milan"
+    },
+    "Q837787": {
+      "label_it": "battaglia di Novara",
+      "label_en": "Battle of Novara"
+    },
+    "Q23308057": {
+      "label_it": "Attilio Bandiera",
+      "label_en": "Attilio Bandiera"
+    },
+    "Q23308059": {
+      "label_it": "Emilio Bandiera",
+      "label_en": "Emilio Bandiera"
+    },
+    "Q283364": {
+      "label_it": "battaglia di Legnano",
+      "label_en": "Battle of Legnano"
+    },
+    "Q1338582": {
+      "label_it": "Porta Pia",
+      "label_en": "Porta Pia"
+    },
+    "Q324916": {
+      "label_it": "battaglia di Solferino e San Martino",
+      "label_en": "Battle of Solferino"
+    },
+    "Q48163": {
+      "label_it": "battaglia di Custoza",
+      "label_en": "Battle of Custoza"
+    },
+    "Q158054": {
+      "label_it": "battaglia di Lissa",
+      "label_en": "Battle of Lissa"
+    },
+    "Q145": {
+      "label_it": "Regno Unito",
+      "label_en": "United Kingdom"
+    },
+    "Q114387": {
+      "label_it": "Nazario Sauro",
+      "label_en": "Nazario Sauro"
+    },
+    "Q78782": {
+      "label_it": "Cesare Battisti",
+      "label_en": "Cesare Battisti"
+    },
+    "Q738527": {
+      "label_it": "Enrico Toti",
+      "label_en": "Enrico Toti"
+    },
+    "Q445106": {
+      "label_it": "Emanuele Filiberto di Savoia-Aosta",
+      "label_en": "Prince Emanuele Filiberto, 2nd Duke of Aosta"
+    },
+    "Q778363": {
+      "label_it": "Giuseppe Miraglia",
+      "label_en": "Giuseppe Miraglia"
+    },
+    "Q213462": {
+      "label_it": "Piave",
+      "label_en": "Piave"
+    },
+    "Q242644": {
+      "label_it": "battaglia di Caporetto",
+      "label_en": "Battle of Caporetto"
+    },
+    "Q6596": {
+      "label_it": "Gorizia",
+      "label_en": "Gorizia"
+    },
+    "Q47066": {
+      "label_it": "Asiago",
+      "label_en": "Asiago"
+    },
+    "Q625139": {
+      "label_it": "Carso",
+      "label_en": "Kras"
+    },
+    "Q3376": {
+      "label_it": "Trento",
+      "label_en": "Trento"
+    },
+    "Q3579": {
+      "label_it": "Tripoli",
+      "label_en": "Tripoli"
+    },
+    "Q1642670": {
+      "label_it": "Tarhuna",
+      "label_en": "Tarhuna"
+    },
+    "Q188258": {
+      "label_it": "Fezzan",
+      "label_en": "Fezzan"
+    },
+    "Q1662312": {
+      "label_it": "Brigata meccanizzata \"Sassari\"",
+      "label_en": "Sassari Mechanized Brigade"
+    },
+    "Q36488": {
+      "label_it": "Guglielmo Marconi",
+      "label_en": "Guglielmo Marconi"
+    },
+    "Q202760": {
+      "label_it": "Isonzo",
+      "label_en": "Soča"
     }
   }
 }

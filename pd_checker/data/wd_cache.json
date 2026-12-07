@@ -1,6 +1,6 @@
 {
   "note": "Name → Wikidata QID lookups. This is the only source of QIDs; maintained via the update/resolve flow.",
-  "fetched": "2026-12-02",
+  "fetched": "2026-12-07",
   "names": {
     "Raffaele Merry del Val": {
       "qid": "Q507540",
@@ -1859,6 +1859,759 @@
       "label_en": "Credito Italiano",
       "result": "ok",
       "checked": "2026-12-02"
+    },
+    "Vittorio Emanuele III di Savoia": {
+      "qid": "Q150642",
+      "label_it": "Vittorio Emanuele III di Savoia",
+      "label_en": "Victor Emmanuel III of Italy",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Elena del Montenegro": {
+      "qid": "Q181530",
+      "label_it": "Elena del Montenegro",
+      "label_en": "Elena of Montenegro",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Mattia Battistini": {
+      "qid": "Q963005",
+      "label_it": "Mattia Battistini",
+      "label_en": "Mattia Battistini",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Alessandria d'Egitto": {
+      "qid": "Q87",
+      "label_it": "Alessandria d'Egitto",
+      "label_en": "Alexandria",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Contigliano": {
+      "qid": "Q224109",
+      "label_it": "Contigliano",
+      "label_en": "Contigliano",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Azione Cattolica Italiana": {
+      "qid": "Q3318304",
+      "label_it": "Azione Cattolica",
+      "label_en": "Azione Cattolica",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Associazione delle Formichine": {
+      "qid": null,
+      "label_it": "Associazione delle Formichine",
+      "label_en": "Associazione delle Formichine",
+      "result": "not_found",
+      "checked": "2026-12-03"
+    },
+    "Istituto Sperimentale Zootecnico di Roma": {
+      "qid": null,
+      "label_it": "Istituto Sperimentale Zootecnico di Roma",
+      "label_en": "Istituto Sperimentale Zootecnico di Roma",
+      "result": "not_found",
+      "checked": "2026-12-03"
+    },
+    "pecora": {
+      "qid": "Q29350771",
+      "label_it": "Ovis aries",
+      "label_en": "Ovis aries",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "ariete": {
+      "qid": "Q29350771",
+      "label_it": "Ovis aries",
+      "label_en": "Ovis aries",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Ovis aries": {
+      "qid": "Q29350771",
+      "label_it": "Ovis aries",
+      "label_en": "Ovis aries",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Battaglia del grano": {
+      "qid": "Q384221",
+      "label_it": "battaglia del grano",
+      "label_en": "Battle for Grain",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "innesto": {
+      "qid": "Q222958",
+      "label_it": "innesto",
+      "label_en": "grafting",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "Regio Esercito": {
+      "qid": "Q2257793",
+      "label_it": "Regio Esercito",
+      "label_en": "Regio Esercito",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "prima guerra mondiale": {
+      "qid": "Q361",
+      "label_it": "prima guerra mondiale",
+      "label_en": "prima guerra mondiale",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "pascolo": {
+      "qid": "Q30121",
+      "label_it": "pascolo",
+      "label_en": "pasture",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "grafting": {
+      "qid": "Q222958",
+      "label_it": "grafting",
+      "label_en": "grafting",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "pasture": {
+      "qid": "Q30121",
+      "label_it": "pasture",
+      "label_en": "pasture",
+      "result": "ok",
+      "checked": "2026-12-03"
+    },
+    "pascolicoltura": {
+      "qid": null,
+      "label_it": "pascolicoltura",
+      "label_en": "pascolicoltura",
+      "result": "not_found",
+      "checked": "2026-12-03"
+    },
+    "Vincenzo Rivera": {
+      "qid": "Q4013489",
+      "label_it": "Vincenzo Rivera",
+      "label_en": "Vincenzo Rivera",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Girolamo Azzi": {
+      "qid": "Q110211550",
+      "label_it": "Girolamo Azzi",
+      "label_en": "Girolamo Azzi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Giuseppe Bellucci": {
+      "qid": "Q3770089",
+      "label_it": "Giuseppe Bellucci",
+      "label_en": "Giuseppe Bellucci",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Ezio Marchi": {
+      "qid": "Q3736394",
+      "label_it": "Ezio Marchi",
+      "label_en": "Ezio Marchi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Rodolfo Benini": {
+      "qid": "Q7357136",
+      "label_it": "Rodolfo Benini",
+      "label_en": "Rodolfo Benini",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Roberto Michels": {
+      "qid": "Q57314",
+      "label_it": "Roberto Michels",
+      "label_en": "Roberto Michels",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Guido Bonarelli": {
+      "qid": "Q3779193",
+      "label_it": "Guido Bonarelli",
+      "label_en": "Guido Bonarelli",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Bernardo Dessau": {
+      "qid": "Q822983",
+      "label_it": "Bernardo Dessau",
+      "label_en": "Bernhard Dessau",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Alessandro Vivenza": {
+      "qid": "Q3610373",
+      "label_it": "Alessandro Vivenza",
+      "label_en": "Alessandro Vivenza",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Achille Grimaldi": {
+      "qid": "Q125934857",
+      "label_it": "Achille Grimaldi",
+      "label_en": "Achille Grimaldi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Carlo Fuschini": {
+      "qid": "Q55035639",
+      "label_it": "Carlo Fuschini",
+      "label_en": "Carlo Fuschini",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Ercole Giacomini": {
+      "qid": "Q55037845",
+      "label_it": "Ercole Giacomini",
+      "label_en": "Ercole Giacomini",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Eugenio Aruch": {
+      "qid": "Q47113270",
+      "label_it": "Eugenio Aruch",
+      "label_en": "Eugenio Aruch",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Daniele Rosa": {
+      "qid": "Q11692818",
+      "label_it": "Daniele Rosa",
+      "label_en": "Daniele Rosa",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Pasquale Pasquini": {
+      "qid": "Q63292932",
+      "label_it": "Pasquale Pasquini",
+      "label_en": "Pasquale Pasquini",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Torquato Cuturi": {
+      "qid": "Q61475106",
+      "label_it": "Torquato Cuturi",
+      "label_en": "Torquato Cuturi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Rosa Sacchi": {
+      "qid": "Q55072159",
+      "label_it": "Rosa Sacchi",
+      "label_en": "Rosa Sacchi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "uso civico": {
+      "qid": "Q673645",
+      "label_it": "uso civico",
+      "label_en": "Estovers",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "proprietà collettiva": {
+      "qid": "Q4227971",
+      "label_it": "Proprietà collettiva",
+      "label_en": "collective ownership",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Borbona": {
+      "qid": "Q223459",
+      "label_it": "Borbona",
+      "label_en": "Borbona",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Magliano Sabino": {
+      "qid": null,
+      "label_it": "Magliano Sabino",
+      "label_en": "Magliano Sabino",
+      "result": "not_found",
+      "checked": "2026-12-07"
+    },
+    "Confagricoltura": {
+      "qid": "Q3686508",
+      "label_it": "Confagricoltura",
+      "label_en": "Confagricoltura",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Cassa di Risparmio di Rieti": {
+      "qid": "Q3661926",
+      "label_it": "Cassa di Risparmio di Rieti",
+      "label_en": "Cassa di Risparmio di Rieti",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Alitalia": {
+      "qid": "Q153975",
+      "label_it": "Alitalia",
+      "label_en": "Alitalia",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Giochi della XVII Olimpiade": {
+      "qid": "Q8415",
+      "label_it": "Giochi della XVII Olimpiade",
+      "label_en": "1960 Summer Olympics",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Fiat": {
+      "qid": "Q27597",
+      "label_it": "Fiat",
+      "label_en": "Fiat",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "EUR": {
+      "qid": null,
+      "label_it": "EUR",
+      "label_en": "EUR",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q4916",
+          "label": "euro",
+          "description": "currency of most countries in the European Union"
+        },
+        {
+          "qid": "Q5412157",
+          "label": "Europe PubMed Central",
+          "description": "database of biomedical research"
+        },
+        {
+          "qid": "Q108208521",
+          "label": "Eurohockey.com",
+          "description": "website about ice hockey"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "L'Osservatore Romano": {
+      "qid": "Q746112",
+      "label_it": "L'Osservatore Romano",
+      "label_en": "L'Osservatore Romano",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "EUR (Rome)": {
+      "qid": null,
+      "label_it": "EUR (Rome)",
+      "label_en": "EUR (Rome)",
+      "result": "not_found",
+      "checked": "2026-12-07"
+    },
+    "EUR (quartiere di Roma)": {
+      "qid": null,
+      "label_it": "EUR (quartiere di Roma)",
+      "label_en": "EUR (quartiere di Roma)",
+      "result": "not_found",
+      "checked": "2026-12-07"
+    },
+    "Esposizione Universale di Roma": {
+      "qid": "Q1368377",
+      "label_it": "Esposizione Universale di Roma",
+      "label_en": "Esposizione Universale di Roma",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Tivoli": {
+      "qid": "Q159605",
+      "label_it": "Tivoli",
+      "label_en": "Tivoli",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Civitavecchia": {
+      "qid": "Q242533",
+      "label_it": "Civitavecchia",
+      "label_en": "Civitavecchia",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Latina": {
+      "qid": "Q13410",
+      "label_it": "Latina",
+      "label_en": "Latina",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Tevere": {
+      "qid": "Q13712",
+      "label_it": "Tevere",
+      "label_en": "Tiber",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Vittorio Emanuele III": {
+      "qid": "Q150642",
+      "label_it": "Vittorio Emanuele III di Savoia",
+      "label_en": "Victor Emmanuel III of Italy",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Vittorio Emanuele II": {
+      "qid": "Q168691",
+      "label_it": "Vittorio Emanuele II di Savoia",
+      "label_en": "Victor Emmanuel II of Italy",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Giuseppe Garibaldi": {
+      "qid": "Q539",
+      "label_it": "Giuseppe Garibaldi",
+      "label_en": "Giuseppe Garibaldi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Camillo Cavour": {
+      "qid": "Q166092",
+      "label_it": "Camillo Benso, conte di Cavour",
+      "label_en": "Camillo Benso di Cavour",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Goffredo Mameli": {
+      "qid": "Q721738",
+      "label_it": "Goffredo Mameli",
+      "label_en": "Goffredo Mameli",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Luigi Mercantini": {
+      "qid": "Q3839886",
+      "label_it": "Luigi Mercantini",
+      "label_en": "Luigi Mercantini",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Pietro Micca": {
+      "qid": "Q723652",
+      "label_it": "Pietro Micca",
+      "label_en": "Pietro Micca",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Nino Bixio": {
+      "qid": "Q699354",
+      "label_it": "Nino Bixio",
+      "label_en": "Nino Bixio",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Carlo Alberto": {
+      "qid": "Q181261",
+      "label_it": "Carlo Alberto",
+      "label_en": "Carlo Alberto I of Sardinia",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Carlo Pisacane": {
+      "qid": "Q735241",
+      "label_it": "Carlo Pisacane",
+      "label_en": "Carlo Pisacane",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Giovanni Berchet": {
+      "qid": "Q670694",
+      "label_it": "Giovanni Berchet",
+      "label_en": "Giovanni Berchet",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Luigi Cadorna": {
+      "qid": "Q333809",
+      "label_it": "Luigi Cadorna",
+      "label_en": "Luigi Cadorna",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Francesco Ferruccio": {
+      "qid": "Q581799",
+      "label_it": "Francesco Ferrucci",
+      "label_en": "Francesco Ferrucci",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Alpini": {
+      "qid": "Q1550449",
+      "label_it": "Alpini",
+      "label_en": "Alpini",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Cinque Giornate di Milano": {
+      "qid": "Q623164",
+      "label_it": "Cinque giornate di Milano",
+      "label_en": "Five Days of Milan",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battaglia di Novara": {
+      "qid": "Q837787",
+      "label_it": "battaglia di Novara",
+      "label_en": "Battle of Novara",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Carlo Alberto di Savoia": {
+      "qid": null,
+      "label_it": "Carlo Alberto di Savoia",
+      "label_en": "Carlo Alberto di Savoia",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q75295729",
+          "label": "Carlo Alberto di Savoia-Carignano, Principe di Savoia",
+          "description": "(1851-1854)"
+        },
+        {
+          "qid": "Q181261",
+          "label": "Carlo Alberto I of Sardinia",
+          "description": "King of Sardinia from 1831 to 1849"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "Attilio Bandiera": {
+      "qid": "Q23308057",
+      "label_it": "Attilio Bandiera",
+      "label_en": "Attilio Bandiera",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Emilio Bandiera": {
+      "qid": "Q23308059",
+      "label_it": "Emilio Bandiera",
+      "label_en": "Emilio Bandiera",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battaglia di Legnano": {
+      "qid": "Q283364",
+      "label_it": "battaglia di Legnano",
+      "label_en": "Battle of Legnano",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Porta Pia": {
+      "qid": "Q1338582",
+      "label_it": "Porta Pia",
+      "label_en": "Porta Pia",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battaglia di Solferino": {
+      "qid": "Q324916",
+      "label_it": "battaglia di Solferino e San Martino",
+      "label_en": "Battle of Solferino",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battaglia di Custoza": {
+      "qid": "Q48163",
+      "label_it": "battaglia di Custoza",
+      "label_en": "Battle of Custoza",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battaglia di Lissa": {
+      "qid": "Q158054",
+      "label_it": "battaglia di Lissa",
+      "label_en": "Battle of Lissa",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Sauro": {
+      "qid": "Q114387",
+      "label_it": "Nazario Sauro",
+      "label_en": "Nazario Sauro",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battisti": {
+      "qid": "Q78782",
+      "label_it": "Cesare Battisti",
+      "label_en": "Cesare Battisti",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Enrico Toti": {
+      "qid": "Q738527",
+      "label_it": "Enrico Toti",
+      "label_en": "Enrico Toti",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Emanuele Filiberto di Savoia": {
+      "qid": null,
+      "label_it": "Emanuele Filiberto di Savoia",
+      "label_en": "Emanuele Filiberto di Savoia",
+      "result": "ambiguous",
+      "candidates": [
+        {
+          "qid": "Q125721",
+          "label": "Prince Emanuele Filiberto of Savoy",
+          "description": "Head of the House of Savoy (2024)"
+        },
+        {
+          "qid": "Q947511",
+          "label": "Prince Emanuele Filiberto of Savoy",
+          "description": "Savoyard Royal and Viceroy of Sicily (1588-1624)"
+        },
+        {
+          "qid": "Q75272976",
+          "label": "Emanuele Filiberto di Savoia, Duc de Chablais",
+          "description": "(1705-1705)"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "Guglielmo Marconi": {
+      "qid": "Q36488",
+      "label_it": "Guglielmo Marconi",
+      "label_en": "Guglielmo Marconi",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Giuseppe Miraglia": {
+      "qid": "Q778363",
+      "label_it": "Giuseppe Miraglia",
+      "label_en": "Giuseppe Miraglia",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Ugo Bugliesi": {
+      "qid": null,
+      "label_it": "Ugo Bugliesi",
+      "label_en": "Ugo Bugliesi",
+      "result": "not_found",
+      "checked": "2026-12-07"
+    },
+    "Piave": {
+      "qid": "Q213462",
+      "label_it": "Piave",
+      "label_en": "Piave",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Battaglia di Caporetto": {
+      "qid": "Q242644",
+      "label_it": "battaglia di Caporetto",
+      "label_en": "Battle of Caporetto",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Gorizia": {
+      "qid": "Q6596",
+      "label_it": "Gorizia",
+      "label_en": "Gorizia",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Nazario Sauro": {
+      "qid": "Q114387",
+      "label_it": "Nazario Sauro",
+      "label_en": "Nazario Sauro",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Cesare Battisti": {
+      "qid": "Q78782",
+      "label_it": "Cesare Battisti",
+      "label_en": "Cesare Battisti",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Emanuele Filiberto Duke of Aosta": {
+      "qid": null,
+      "label_it": "Emanuele Filiberto Duke of Aosta",
+      "label_en": "Emanuele Filiberto Duke of Aosta",
+      "result": "not_found",
+      "checked": "2026-12-07"
+    },
+    "Miraglia aviatore": {
+      "qid": null,
+      "label_it": "Miraglia aviatore",
+      "label_en": "Miraglia aviatore",
+      "result": "not_found",
+      "checked": "2026-12-07"
+    },
+    "Emanuele Filiberto di Savoia-Aosta": {
+      "qid": "Q445106",
+      "label_it": "Emanuele Filiberto di Savoia-Aosta",
+      "label_en": "Prince Emanuele Filiberto, 2nd Duke of Aosta",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Asiago": {
+      "qid": "Q47066",
+      "label_it": "Asiago",
+      "label_en": "Asiago",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Carso": {
+      "qid": "Q625139",
+      "label_it": "Carso",
+      "label_en": "Kras",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Isonzo": {
+      "qid": "Q202760",
+      "label_it": "Isonzo",
+      "label_en": "Soča",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Trento": {
+      "qid": "Q3376",
+      "label_it": "Trento",
+      "label_en": "Trento",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Tripoli": {
+      "qid": "Q3579",
+      "label_it": "Tripoli",
+      "label_en": "Tripoli",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Tarhuna": {
+      "qid": "Q1642670",
+      "label_it": "Tarhuna",
+      "label_en": "Tarhuna",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Fezzan": {
+      "qid": "Q188258",
+      "label_it": "Fezzan",
+      "label_en": "Fezzan",
+      "result": "ok",
+      "checked": "2026-12-07"
+    },
+    "Brigata Sassari": {
+      "qid": "Q1662312",
+      "label_it": "Brigata meccanizzata \"Sassari\"",
+      "label_en": "Sassari Mechanized Brigade",
+      "result": "ok",
+      "checked": "2026-12-07"
     }
   }
 }
