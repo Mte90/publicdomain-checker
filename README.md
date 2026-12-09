@@ -1,5 +1,25 @@
 # Public Domain Checker for Wiki Commons
 
+<p align="left">
+  <!-- Stato del progetto e licenza -->
+  <a href="https://github.com/Mte90/publicdomain-checker/actions/workflows/ci.yml"><img src="https://github.com/Mte90/publicdomain-checker/actions/workflows/ci.yml/badge.svg?branch=origin%2Fmain&style=flat-square" alt="CI Status"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-CC0--1.0-blue?style=flat-square" alt="Licenza CC0-1.0"></a>
+  <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Mte90/publicdomain-checker"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/Mte90/publicdomain-checker/" alt="SWH Origin"></a>
+</p>
+
+<p align="left">
+  <!-- Wikimedia -->
+  <a href="https://commons.wikimedia.org/w/api.php"><img src="https://img.shields.io/badge/Wikimedia_Commons-API-3366cc?logo=wikimedia-commons&logoColor=white" alt="Wikimedia Commons API"></a>
+  <a href="https://www.wikidata.org/"><img src="https://img.shields.io/badge/Wikidata-statements-990000?logo=wikidata&logoColor=white" alt="Wikidata"></a>
+  <a href="https://it.wikisource.org/"><img src="https://img.shields.io/badge/Wikisource-Indice%3A-3366cc?logo=wikimedia&logoColor=white" alt="it.wikisource"></a>
+</p>
+
+<p align="left">
+  <!-- Agenti e OCR -->
+  <a href="./pd_checker/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-SKILL.md-d97757" alt="Agent Skill"></a>
+  <img src="https://img.shields.io/badge/OCR-OpenAI--compatible_API-412991" alt="OCR via API OpenAI-compatibile">
+</p>
+
 Un'Agent Skill che decide se materiale scannerizzato (fotografie, cartoline, lettere, santini, ecc) è di pubblico dominio, e prepara i metadati necessari per pubblicarlo su Wikimedia Commons e Wikidata.
 
 Legge una cartella di materiale e un'estrazione leggibile dalla macchina di cosa sia e cosa dica ciascun elemento. Applica in modo deterministico le regole di copyright per Italia, Regno Unito e Vaticano, e scrive un unico file JSON portabile per cartella più una dashboard HTML autonoma per la revisione umana.
@@ -58,37 +78,6 @@ Fonti primarie: L. 633/1941 · L. 182/2025 art. 47 · Direttive 93/98/CEE e 2006
 ## Limiti
 
 Il verdetto è tanto buono quanto l'estrazione: un errore di lettura (una data, un nome) si propaga al verdetto, per questo la dashboard mostra l'evidenza della data da verificare. Un nome assente dalla cache non riceve QID e resta `da_rivedere`. I termini UK e USA sono verificati sulle fonti primarie e fissati nel motore; i dati strutturati su Commons li aggancia `push` dopo l'upload (solo i claim mancanti, idempotente).
-
-## Struttura del progetto
-
-```
-publicdomain-checker/
-├── pd_checker/                # Pacchetto Python (dettagli in pd_checker/README.md)
-│   ├── __main__.py            # Unica riga di comando: sottocomandi e orchestrazione del pipeline
-│   ├── core/                  # Libreria
-│   │   ├── rules.py           # Valutatore deterministico dei termini di copyright (IT, GB, VA)
-│   │   ├── catalogs.py        # Cataloghi Wikimedia e verifica live via API
-│   │   ├── context.py         # Contesto della cartella, suggerimento del paese, correlazioni
-│   │   ├── wikidata.py        # Dichiarazioni Wikidata, categorie e manifest di caricamento
-│   │   ├── report.py          # Dashboard HTML statica di revisione
-│   │   ├── push.py            # Invio a Commons via API (dry-run predefinito)
-│   │   ├── create_entity.py   # Creazione delle entità Wikidata mancanti
-│   │   ├── ocr.py             # Trascrizione OCR via endpoint OpenAI-compatibile
-│   │   ├── newspdf.py         # Quotidiani e periodici: un PDF per numero
-│   │   └── wikipost.py        # Pubblicazione delle pagine Indice:/Pagina: su it.wikisource
-│   ├── data/                  # Cataloghi di rilascio (template, entità, cache QID, categorie)
-│   ├── tests/                 # Suite di test (pytest)
-│   ├── SKILL.md               # Istruzioni per l'agente (in inglese)
-│   └── README.md              # Internals del pacchetto
-├── .github/workflows/ci.yml   # GitHub Actions: lint e test su Ubuntu e Windows
-├── dashboard.html             # Esempio di dashboard generata (senza immagini)
-├── pyproject.toml             # Metadati del pacchetto e configurazione di pytest e ruff
-├── requirements-dev.txt       # Dipendenze per test e CI
-├── LICENSE                    # CC0 1.0 Universal
-├── CITATION.cff               # Metadati di citazione (Citation File Format)
-├── codemeta.json              # Metadati del software (CodeMeta)
-└── CODE_OF_CONDUCT.md         # Codice di condotta
-```
 
 ## Percorso da riga di comando / per sviluppatori
 
@@ -269,54 +258,13 @@ Quando un'entità (autore, editore, ecc.) finisce senza QID (stato della cache `
 ### Sviluppo
 
 ```bash
-pip install . -r requirements-dev.txt
+pip install [.dev]
 python3 -m pytest -q
 ruff check .
 ```
 
 Gli stessi controlli girano su GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) a ogni push e pull request, su Ubuntu e Windows con Python 3.10, 3.12 e 3.14. Il lint con ruff controlla solo gli errori bloccanti (sintassi e nomi non definiti).
 
-## Tecnologie e stato del progetto
-
-<p align="left">
-  <!-- Stato del progetto e licenza -->
-  <a href="https://github.com/Mte90/publicdomain-checker/actions/workflows/ci.yml"><img src="https://github.com/Mte90/publicdomain-checker/actions/workflows/ci.yml/badge.svg?branch=origin%2Fmain&style=flat-square" alt="CI Status"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-CC0--1.0-blue?style=flat-square" alt="Licenza CC0-1.0"></a>
-  <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Mte90/publicdomain-checker"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/Mte90/publicdomain-checker/" alt="SWH Origin"></a>
-  <a href="https://archive.softwareheritage.org/swh:1:dir:8a88abac3836b089a8c48b050799c1ea40ce1692;origin=https://github.com/Mte90/publicdomain-checker;visit=swh:1:snp:33b34acb5915fc619db4ba74e0793e0fce3068ce;anchor=swh:1:rev:8d464e76dc7f24f443594689018db8fc566791e3"><img src="https://archive.softwareheritage.org/badge/swh:1:dir:8a88abac3836b089a8c48b050799c1ea40ce1692/" alt="SWH Directory"></a>
-</p>
-
-<p align="left">
-  <!-- Linguaggio e librerie -->
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776ab?logo=python&logoColor=white" alt="Python 3.10+"></a>
-  <a href="https://python-pillow.github.io/"><img src="https://img.shields.io/badge/Pillow-images-3776ab" alt="Pillow"></a>
-  <a href="https://gitlab.mister-muffin.de/josch/img2pdf"><img src="https://img.shields.io/badge/img2pdf-lossless_PDF-ec1c24" alt="img2pdf"></a>
-</p>
-
-<p align="left">
-  <!-- Wikimedia -->
-  <a href="https://commons.wikimedia.org/w/api.php"><img src="https://img.shields.io/badge/Wikimedia_Commons-API-3366cc?logo=wikimedia-commons&logoColor=white" alt="Wikimedia Commons API"></a>
-  <a href="https://www.wikidata.org/"><img src="https://img.shields.io/badge/Wikidata-statements-990000?logo=wikidata&logoColor=white" alt="Wikidata"></a>
-  <a href="https://it.wikisource.org/"><img src="https://img.shields.io/badge/Wikisource-Indice%3A-3366cc?logo=wikimedia&logoColor=white" alt="it.wikisource"></a>
-</p>
-
-<p align="left">
-  <!-- Agenti e OCR -->
-  <a href="./pd_checker/SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-SKILL.md-d97757" alt="Agent Skill"></a>
-  <img src="https://img.shields.io/badge/OCR-OpenAI--compatible_API-412991" alt="OCR via API OpenAI-compatibile">
-</p>
-
-<p align="left">
-  <!-- CI e test -->
-  <a href="https://github.com/Mte90/publicdomain-checker/actions"><img src="https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
-  <a href="https://docs.pytest.org/"><img src="https://img.shields.io/badge/pytest-tests-0A9EDC?logo=pytest&logoColor=white" alt="pytest"></a>
-  <a href="https://docs.astral.sh/ruff/"><img src="https://img.shields.io/badge/ruff-lint-d7ff64?logo=ruff&logoColor=black" alt="Ruff"></a>
-</p>
-
 ## Citazione
 
 Se usi questo software in un lavoro di ricerca, puoi citarlo usando i metadati in [`CITATION.cff`](CITATION.cff) (GitHub mostra il pulsante "Cite this repository") e in [`codemeta.json`](codemeta.json). Il codice è archiviato in [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:8a88abac3836b089a8c48b050799c1ea40ce1692;origin=https://github.com/Mte90/publicdomain-checker;visit=swh:1:snp:33b34acb5915fc619db4ba74e0793e0fce3068ce;anchor=swh:1:rev:8d464e76dc7f24f443594689018db8fc566791e3) con l'identificativo `swh:1:dir:8a88abac3836b089a8c48b050799c1ea40ce1692`.
-
-## Codice di condotta
-
-Lo sviluppo di questo software è coperto da un [codice di condotta](CODE_OF_CONDUCT.md).
