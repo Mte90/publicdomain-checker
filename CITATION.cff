@@ -1,0 +1,40 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: Public Domain Checker for Wiki Commons
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Daniele
+    family-names: Scasciafratte
+    alias: Mte90
+identifiers:
+  - type: swh
+    value: 'swh:1:dir:8a88abac3836b089a8c48b050799c1ea40ce1692;origin=https://github.com/Mte90/publicdomain-checker;visit=swh:1:snp:33b34acb5915fc619db4ba74e0793e0fce3068ce;anchor=swh:1:rev:8d464e76dc7f24f443594689018db8fc566791e3'
+    description: The SWHID of the archived source code
+repository-code: 'https://github.com/Mte90/publicdomain-checker'
+url: 'https://github.com/Mte90/publicdomain-checker'
+abstract: >-
+  Public Domain Checker for Wiki Commons is an Agent Skill and Python toolset
+  that decides whether scanned material (photographs, postcards, letters,
+  holy cards, newspapers) is in the public domain, applying the copyright
+  rules of Italy, the United Kingdom and Vatican City deterministically, and
+  prepares the metadata needed to publish it on Wikimedia Commons, Wikidata
+  and Wikisource, with a static HTML dashboard for human review.
+keywords:
+  - public domain
+  - copyright
+  - Italian copyright law
+  - Wikimedia Commons
+  - Wikidata
+  - Wikisource
+  - OCR
+  - Agent Skill
+  - digital heritage
+license: CC0-1.0
+commit: 8d464e76dc7f24f443594689018db8fc566791e3
+version: 0.1.0
+date-released: '2026-12-07'

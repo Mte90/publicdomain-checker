@@ -1,0 +1,4 @@
+# Dipendenze per i test e la CI, oltre a quelle del pacchetto (pip install .).
+img2pdf
+pytest
+ruff

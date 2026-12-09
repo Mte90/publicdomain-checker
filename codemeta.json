@@ -1,0 +1,41 @@
+{
+    "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+    "type": "SoftwareSourceCode",
+    "applicationCategory": "Public-domain assessment and Wikimedia upload preparation",
+    "author": [
+        {
+            "type": "Person",
+            "familyName": "Scasciafratte",
+            "givenName": "Daniele"
+        }
+    ],
+    "codeRepository": "https://github.com/Mte90/publicdomain-checker",
+    "dateCreated": "2026-11-24",
+    "datePublished": "2026-12-07",
+    "description": "Public Domain Checker for Wiki Commons is an Agent Skill and Python toolset that decides whether scanned material (photographs, postcards, letters, holy cards, newspapers) is in the public domain, applying the copyright rules of Italy, the United Kingdom and Vatican City deterministically, and prepares the metadata needed to publish it on Wikimedia Commons, Wikidata and Wikisource, with a static HTML dashboard for human review.",
+    "keywords": [
+        "public domain",
+        "copyright",
+        "Italian copyright law",
+        "Wikimedia Commons",
+        "Wikidata",
+        "Wikisource",
+        "OCR",
+        "Agent Skill",
+        "digital heritage"
+    ],
+    "license": "https://spdx.org/licenses/CC0-1.0",
+    "name": "Public Domain Checker for Wiki Commons",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10+",
+    "softwareRequirements": [
+        "Pillow>=10",
+        "img2pdf"
+    ],
+    "developmentStatus": "active",
+    "issueTracker": "https://github.com/Mte90/publicdomain-checker/issues",
+    "softwareVersion": "0.1.0",
+    "version": "0.1.0",
+    "identifier": "swh:1:dir:8a88abac3836b089a8c48b050799c1ea40ce1692;origin=https://github.com/Mte90/publicdomain-checker;visit=swh:1:snp:33b34acb5915fc619db4ba74e0793e0fce3068ce;anchor=swh:1:rev:8d464e76dc7f24f443594689018db8fc566791e3",
+    "url": "https://github.com/Mte90/publicdomain-checker"
+}
