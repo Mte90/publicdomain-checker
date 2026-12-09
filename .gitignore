@@ -40,4 +40,4 @@ pd_data/
 Thumbs.db
 
 # Local material (scans and generated JSON stay out of the repository)
-Cardinale-Del-Val/
+.opencode
