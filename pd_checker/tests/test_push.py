@@ -1,3 +1,19 @@
+# This file is part of Public Domain Checker for Wiki Commons
+# <https://github.com/Mte90/publicdomain-checker>.
+# Written in 2026 by Daniele Scasciafratte.
+#
+# To the extent possible under law, the author(s) have dedicated all
+# copyright and related and neighboring rights to this software to the
+# public domain worldwide. This software is distributed without any
+# warranty.
+#
+# You should have received a copy of the CC0 Public Domain Dedication
+# along with this software. If not, see
+# <https://creativecommons.org/publicdomain/zero/1.0/>.
+#
+# SPDX-FileCopyrightText: 2026 Daniele Scasciafratte
+# SPDX-License-Identifier: CC0-1.0
+
 """Tests for pd_checker/core/push.py - Wikimedia Commons upload module.
 
 All tests are offline (no network calls). Mocks/fakes are used for API interactions.
