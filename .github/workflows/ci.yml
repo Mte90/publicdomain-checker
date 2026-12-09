@@ -43,6 +43,6 @@ jobs:
             pyproject.toml
             requirements-dev.txt
       - name: Install dependencies
-        run: pip install . -r requirements-dev.txt
+        run: pip install ".[dev]"
       - name: Run tests
         run: pytest

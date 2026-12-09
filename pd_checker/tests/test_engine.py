@@ -1634,3 +1634,13 @@ def test_dashboard_lightbox_close_is_class_based():
     assert ".lightbox-overlay.open {" in html
     assert "t.closest('.lightbox-close')" in html, "delegated close must be bound"
     assert "window.scrollTo(0, savedScrollY)" in html
+
+
+def test_manuscript_named_author_uraa_restoration_is_reported():
+    verdict = engine.evaluate(
+        _item(document_type="manuscript", author="Autore di Test", author_death_year=1935,
+              is_anonymous=False, reference_year=None),
+        current_year=2026,
+    )
+    assert verdict["us_status"]["restored_until"] == 1935 + 96
+    assert "{{PD-1996}}" not in verdict["commons_templates"]

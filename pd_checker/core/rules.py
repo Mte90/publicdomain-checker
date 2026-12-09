@@ -781,7 +781,7 @@ def _it_text(facts: dict, current_year: int) -> dict:
         # For named-author texts, use death+50 as the pre-reform term
         templates, us_status, evidence_note = _apply_uraa_condition(["{{PD-old-70}}", "{{PD-1996}}"], result["pd_year"], current_year, facts, None, death)
         if us_status:
-            verdict["us_status"] = us_status
+            result["us_status"] = us_status
             result["notes"].append((f"Copyright negli Stati Uniti ripristinato dall'URAA (opera ancora protetta nel paese d'origine "
                                    f"al 1° gennaio 1996): PD USA previsto dal {us_status['restored_until']}."))
         elif evidence_note:
