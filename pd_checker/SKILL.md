@@ -826,6 +826,15 @@ When the work is NOT eligible:
 - The upload flag is blocked with an Italian note explaining the US restoration
 - The copyright verdict itself remains correct (PD in country of origin is still TRUE)
 
+### Legal reference links (verified 2026-12-10)
+
+Canonical sources for the rules above — link these when explaining a verdict or writing project documentation; never paraphrase the law from memory:
+
+- **URAA** (the {{PD-1996}} condition — US copyright restoration of foreign works still protected at home on 1996-01-01): https://en.wikipedia.org/wiki/Uruguay_Round_Agreements_Act (Italian: https://it.wikipedia.org/wiki/Uruguay_Round_Agreements_Act) · Commons policy page, Italian version: https://commons.wikimedia.org/wiki/Commons:URAA-restored_copyrights/it
+- **DDL Amorese** (C. 2224, XIX legislatura, presented 2025-02-04: would extend simple-photo protection from 20 to 70 years from production — STILL A BILL, not law: the engine keeps applying the 20-year Art. 92 term until it is enacted): official status https://www.camera.it/leg19/126?idDocumento=2224&leg=19 · Wikimedia Italia's opposition https://www.wikimedia.it/news/wikimedia-italia-contro-lestensione-del-diritto-dautore-per-le-fotografie-semplici/
+- **UK pre-1957 photographs** (the 50-years-from-first-publication rule — 1956 Act s.3(4)(b), preserved by CDPA 1988 Sch.1 para 12(2)(c)): https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/United_Kingdom · https://en.wikipedia.org/wiki/Copyright_Act_1956
+- **L. 633/1941** (consolidated text — Artt. 25/26/27, 87, 92): https://www.normattiva.it/eli/id/1941/07/16/041U0633/CONSOLIDATED
+
 **Note**: `{{PD-Italy-photo}}` does NOT exist (404).
 Use `{{PD-Italy}}` for Italian simple photographs.
 
